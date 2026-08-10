@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardBackgroundColor="?attr/colorCardBackground"
+    app:cardCornerRadius="@dimen/_18sdp"
+    app:cardElevation="@dimen/_8sdp"
+    app:strokeColor="?attr/colorStroke"
+    app:strokeWidth="@dimen/_1sdp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/_22sdp"
+        android:paddingTop="@dimen/_24sdp"
+        android:paddingEnd="@dimen/_22sdp"
+        android:paddingBottom="@dimen/_22sdp">
+
+        <!-- Icon -->
+        <FrameLayout
+            android:layout_width="@dimen/_60sdp"
+            android:layout_height="@dimen/_60sdp"
+            android:background="@drawable/bg_tool_icon_circle">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/convertIcon"
+                android:layout_width="@dimen/_28sdp"
+                android:layout_height="@dimen/_28sdp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_convert"
+                app:tint="@color/brand_primary_500" />
+
+        </FrameLayout>
+
+        <!-- Title e.g. "Converting…" -->
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvProgressMessage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_14sdp"
+            android:textColor="?attr/colorTextPrimary"
+            android:textSize="@dimen/_15ssp"
+            android:textStyle="bold"
+            tools:text="Converting…" />
+
+        <!-- Subtitle e.g. "3 files" -->
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvProgressSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_3sdp"
+            android:textColor="?attr/colorTextSecondary"
+            android:textSize="@dimen/_11ssp"
+            android:visibility="gone"
+            tools:text="3 files"
+            tools:visibility="visible" />
+
+        <!-- Progress bar -->
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/dialogProgressBar"
+            style="@style/Widget.App.ProgressBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_18sdp"
+            app:trackCornerRadius="@dimen/_4sdp" />
+
+        <!-- Counter label e.g. "2 / 4" -->
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvProgressLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_6sdp"
+            android:textColor="?attr/colorTextSecondary"
+            android:textSize="@dimen/_11ssp"
+            android:visibility="gone"
+            tools:text="2 / 4"
+            tools:visibility="visible" />
+
+        <!-- Percentage e.g. "64%" -->
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvProgressPercent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:textColor="@color/brand_primary_500"
+            android:textSize="@dimen/_11ssp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:text="64%"
+            tools:visibility="visible" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

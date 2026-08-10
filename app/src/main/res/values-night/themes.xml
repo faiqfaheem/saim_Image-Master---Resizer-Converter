@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ═══════════════════════════ DARK THEME ═════════════════════════════ -->
+
+    <style name="Theme.App" parent="Theme.Material3.Dark.NoActionBar">
+
+        <!-- ── Material3 brand colors ── -->
+        <item name="colorPrimary">@color/brand_primary_400</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">@color/brand_primary_800</item>
+        <item name="colorOnPrimaryContainer">@color/brand_primary_100</item>
+
+        <item name="colorSecondary">@color/brand_cyan_400</item>
+        <item name="colorOnSecondary">#001F26</item>
+        <item name="colorSecondaryContainer">@color/brand_cyan_600</item>
+        <item name="colorOnSecondaryContainer">@color/brand_cyan_300</item>
+
+        <item name="colorTertiary">@color/brand_amber_400</item>
+        <item name="colorOnTertiary">#422C00</item>
+        <item name="colorTertiaryContainer">@color/brand_amber_500</item>
+        <item name="colorOnTertiaryContainer">@color/brand_amber_300</item>
+
+        <item name="colorError">@color/brand_accent_400</item>
+        <item name="colorOnError">#690005</item>
+        <item name="colorErrorContainer">#93000A</item>
+        <item name="colorOnErrorContainer">#FFDAD6</item>
+
+        <!-- ── Surfaces ── -->
+        <item name="android:colorBackground">@color/dark_background</item>
+        <item name="colorSurface">@color/dark_surface</item>
+        <item name="colorOnSurface">@color/dark_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/dark_text_secondary</item>
+        <item name="colorSurfaceVariant">@color/dark_card_elevated</item>
+        <item name="colorOutline">@color/dark_stroke</item>
+        <item name="colorOutlineVariant">@color/dark_divider</item>
+
+        <!-- ── Custom attrs ── -->
+        <item name="colorBackground">@color/dark_background</item>
+        <item name="colorCardBackground">@color/dark_card</item>
+        <item name="colorTextPrimary">@color/dark_text_primary</item>
+        <item name="colorTextSecondary">@color/dark_text_secondary</item>
+        <item name="colorTextHint">@color/dark_text_hint</item>
+        <item name="colorStroke">@color/dark_stroke</item>
+        <item name="colorDivider">@color/dark_divider</item>
+        <item name="colorIconBg">@color/dark_icon_bg</item>
+        <item name="colorOpType">@color/op_type_dark</item>
+
+        <!-- ── System bars (edge-to-edge) ── -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+
+        <!-- ── Window ── -->
+        <item name="android:windowBackground">@color/dark_background</item>
+        <item name="android:windowAnimationStyle">@style/WindowAnim</item>
+
+        <!-- ── Shapes ── -->
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.App.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.App.Large</item>
+
+        <!-- ── Widget overrides ── -->
+        <item name="materialButtonStyle">@style/Widget.App.Button.Primary</item>
+        <item name="bottomNavigationStyle">@style/Widget.App.BottomNavigation</item>
+        <item name="materialSwitchStyle">@style/Widget.App.Switch</item>
+        <item name="chipStyle">@style/Widget.App.Chip</item>
+        <item name="sliderStyle">@style/Widget.App.Slider</item>
+        <item name="textInputStyle">@style/Widget.App.TextInputLayout</item>
+    </style>
+
+    <!-- ── Splash dark ── -->
+    <style name="Theme.App.Splash" parent="Theme.App">
+        <item name="android:windowBackground">@color/splash_bg</item>
+        <item name="android:statusBarColor">@color/splash_bg</item>
+        <item name="android:navigationBarColor">@color/splash_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <!-- ═══════════════════════════ SHAPES ════════════════════════════════ -->
+
+    <style name="ShapeAppearance.App.Small" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">8dp</item>
+    </style>
+
+    <style name="ShapeAppearance.App.Medium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
+    <style name="ShapeAppearance.App.Large" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <!-- ═══════════════════════════ TEXT STYLES ════════════════════════════ -->
+
+    <style name="TextAppearance.App.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:textColor">?attr/colorTextPrimary</item>
+    </style>
+
+    <style name="TextAppearance.App.Label" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textColor">?attr/colorTextSecondary</item>
+    </style>
+
+    <!-- ═══════════════════════════ WIDGET STYLES ══════════════════════════ -->
+
+    <!-- Primary button — Electric Violet on dark -->
+    <style name="Widget.App.Button.Primary" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/brand_primary_400</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="iconTint">#FFFFFF</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textStyle">bold</item>
+        <item name="rippleColor">@color/brand_primary_500</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!-- Outlined button dark -->
+    <style name="Widget.App.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/brand_primary_400</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="android:textColor">@color/brand_primary_400</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!-- Text button dark -->
+    <style name="Widget.App.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/brand_primary_400</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="rippleColor">@color/brand_primary_800</item>
+    </style>
+
+    <!-- Linear progress bar dark -->
+    <style name="Widget.App.ProgressBar" parent="Widget.Material3.LinearProgressIndicator">
+        <item name="indicatorColor">@color/brand_primary_400</item>
+        <item name="trackColor">@color/brand_primary_800</item>
+        <item name="trackThickness">6dp</item>
+        <item name="trackCornerRadius">4dp</item>
+    </style>
+
+    <!-- Circular progress dark -->
+    <style name="Widget.App.ProgressBar.Circular" parent="Widget.Material3.CircularProgressIndicator">
+        <item name="indicatorColor">@color/brand_primary_400</item>
+        <item name="trackColor">@color/brand_primary_800</item>
+        <item name="trackThickness">4dp</item>
+    </style>
+
+    <!-- Slider dark -->
+    <style name="Widget.App.Slider" parent="Widget.Material3.Slider">
+        <item name="thumbColor">@color/brand_primary_400</item>
+        <item name="thumbRadius">10dp</item>
+        <item name="trackColorActive">@color/brand_primary_400</item>
+        <item name="trackColorInactive">@color/brand_primary_800</item>
+        <item name="trackHeight">4dp</item>
+        <item name="tickVisible">false</item>
+    </style>
+
+    <!-- TextInput dark -->
+    <style name="Widget.App.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/brand_primary_400</item>
+        <item name="boxStrokeWidth">1.5dp</item>
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="hintTextColor">@color/brand_primary_300</item>
+        <item name="boxBackgroundColor">@android:color/transparent</item>
+    </style>
+
+    <!-- Switch dark -->
+    <style name="Widget.App.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="thumbTint">@color/switch_thumb_tint</item>
+        <item name="trackTint">@color/switch_track_tint</item>
+    </style>
+
+    <!-- Chip dark -->
+    <style name="Widget.App.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_bg_tint</item>
+        <item name="chipStrokeColor">@color/chip_stroke_tint</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipCornerRadius">10dp</item>
+        <item name="android:textColor">@color/chip_text_tint</item>
+    </style>
+
+    <!-- Bottom Navigation dark -->
+    <style name="Widget.App.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="itemActiveIndicatorStyle">@style/Widget.App.BottomNavIndicator</item>
+        <item name="itemIconTint">@color/bottom_nav_icon_tint</item>
+        <item name="itemTextColor">@color/bottom_nav_icon_tint</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="elevation">8dp</item>
+        <item name="android:background">?attr/colorCardBackground</item>
+    </style>
+
+    <style name="Widget.App.BottomNavIndicator"
+        parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/brand_primary_800</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.App.Medium</item>
+    </style>
+
+    <!-- Window animation (same for both themes) -->
+    <style name="WindowAnim" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/slide_in_right</item>
+        <item name="android:activityOpenExitAnimation">@anim/slide_out_left</item>
+        <item name="android:activityCloseEnterAnimation">@anim/slide_in_left</item>
+        <item name="android:activityCloseExitAnimation">@anim/slide_out_right</item>
+    </style>
+
+</resources>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary — Electric Violet -->
+    <color name="brand_primary_50">#F3F0FF</color>
+    <color name="brand_primary_100">#E4DAFF</color>
+    <color name="brand_primary_200">#C9B5FF</color>
+    <color name="brand_primary_300">#A98FFF</color>
+    <color name="brand_primary_400">#8A6BFF</color>
+    <color name="brand_primary_500">#6C47FF</color>
+    <color name="brand_primary_600">#5835E8</color>
+    <color name="brand_primary_700">#4425C4</color>
+    <color name="brand_primary_800">#30189B</color>
+    <color name="brand_primary_900">#1E0F6E</color>
+
+    <!-- Accent — Coral Flame -->
+    <color name="brand_accent_300">#FF8A80</color>
+    <color name="brand_accent_400">#FF6060</color>
+    <color name="brand_accent_500">#FF3D3D</color>
+    <color name="brand_accent_600">#E82E2E</color>
+
+    <!-- Secondary — Cyan Spark -->
+    <color name="brand_cyan_300">#67E8F9</color>
+    <color name="brand_cyan_400">#22D3EE</color>
+    <color name="brand_cyan_500">#06B6D4</color>
+    <color name="brand_cyan_600">#0891B2</color>
+
+    <!-- Tertiary — Amber Glow -->
+    <color name="brand_amber_300">#FCD34D</color>
+    <color name="brand_amber_400">#FBBF24</color>
+    <color name="brand_amber_500">#F59E0B</color>
+
+    <!-- Success — Emerald -->
+    <color name="brand_green_300">#6EE7B7</color>
+    <color name="brand_green_400">#34D399</color>
+    <color name="brand_green_500">#10B981</color>
+    <color name="brand_green_600">#059669</color>
+
+    <!-- Primary blue alias kept for backward compat -->
+    <color name="primary_blue">#6C47FF</color>
+    <color name="primary_blue_light">#A98FFF</color>
+    <color name="primary_blue_dark">#4425C4</color>
+
+    <!-- Status -->
+    <color name="status_green">#10B981</color>
+    <color name="status_green_bg">#D1FAE5</color>
+    <color name="status_red">#FF3D3D</color>
+    <color name="status_red_bg">#FFE4E4</color>
+    <color name="status_orange">#F59E0B</color>
+    <color name="status_orange_bg">#FEF3C7</color>
+    <color name="status_cyan">#06B6D4</color>
+    <color name="status_cyan_bg">#CFFAFE</color>
+
+    <!-- Light Theme -->
+    <color name="light_background">#F6F4FF</color>
+    <color name="light_surface">#FFFFFF</color>
+    <color name="light_card">#FFFFFF</color>
+    <color name="light_card_elevated">#FAFAFE</color>
+
+    <color name="light_text_primary">#0F0A2E</color>
+    <color name="light_text_secondary">#5B5480</color>
+    <color name="light_text_hint">#9B95BF</color>
+    <color name="light_text_on_primary">#FFFFFF</color>
+
+    <color name="light_stroke">#E8E4FF</color>
+    <color name="light_divider">#EDE9FF</color>
+    <color name="light_icon_bg">#EDE8FF</color>
+
+    <color name="light_nav_bg">#FFFFFF</color>
+    <color name="light_nav_indicator">#EDE8FF</color>
+
+    <!-- Vibrant Dark/Night Theme -->
+    <color name="dark_background">#090617</color>       <!-- Rich Midnight Violet -->
+    <color name="dark_surface">#120D2B</color>          <!-- Deep Violet Surface -->
+    <color name="dark_card">#1A143B</color>             <!-- High-contrast Elevated Card -->
+    <color name="dark_card_elevated">#231B4D</color>    <!-- Highlighted Top-layer Surface -->
+
+    <color name="dark_text_primary">#F8F6FF</color>     <!-- Crisp High-Contrast White-Violet -->
+    <color name="dark_text_secondary">#B6ADDE</color>   <!-- Vibrant Readable Purple-Grey -->
+    <color name="dark_text_hint">#7B73A6</color>        <!-- Soft Slate Violet -->
+    <color name="dark_text_on_primary">#FFFFFF</color>
+
+    <color name="dark_stroke">#2E255A</color>           <!-- Subtle Luminous Border -->
+    <color name="dark_divider">#241D48</color>          <!-- Soft Section Line -->
+    <color name="dark_icon_bg">#271E54</color>         <!-- Rich Tinted Icon Background -->
+
+    <!-- Bottom nav dark -->
+    <color name="dark_nav_bg">#0E0921</color>
+    <color name="dark_nav_indicator">#35296E</color>   <!-- Distinct Active Indicator -->
+
+    <color name="gradient_start">#6C47FF</color>
+    <color name="gradient_mid">#9B6AFF</color>
+    <color name="gradient_end">#06B6D4</color>
+
+    <!-- Splash background -->
+    <color name="splash_bg">#6C47FF</color>
+
+    <!-- On-surface-variant for unselected tab icons -->
+    <color name="on_surface_variant">#9B95BF</color>
+    <color name="on_surface_variant_dark">#A49BCB</color>
+
+    <color name="op_type_light">#9B95BF</color>
+    <color name="op_type_dark">#A98FFF</color>         <!-- Lighter primary variant for readability -->
+</resources>

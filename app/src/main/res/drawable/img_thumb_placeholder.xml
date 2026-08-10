@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Background fill -->
+    <path
+        android:pathData="M8,8 H40 V40 H8 Z"
+        android:fillColor="#E0E4F5" />
+
+    <!-- Mountain / landscape shape -->
+    <path
+        android:pathData="M8,34 L18,22 L25,29 L31,23 L40,34 Z"
+        android:fillColor="#A0ABCC" />
+
+    <!-- Sun circle -->
+    <path
+        android:pathData="M32,16 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0"
+        android:fillColor="#C8D0E8" />
+
+</vector>

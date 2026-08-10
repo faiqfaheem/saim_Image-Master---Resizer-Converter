@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Left Image -->
+    <path
+        android:fillColor="?attr/colorOnSurface"
+        android:pathData="M3,5h7v14H3z"/>
+
+    <!-- Right Image -->
+    <path
+        android:fillColor="?attr/colorOnSurface"
+        android:pathData="M14,5h7v14h-7z"/>
+
+    <!-- Flip Axis -->
+    <path
+        android:fillColor="?attr/colorPrimary"
+        android:pathData="M11.5,2h1v20h-1z"/>
+
+    <!-- Left Arrow -->
+    <path
+        android:fillColor="?attr/colorOnSurface"
+        android:pathData="M8,12l-2,-2v1H4v2h2v1z"/>
+
+    <!-- Right Arrow -->
+    <path
+        android:fillColor="?attr/colorOnSurface"
+        android:pathData="M16,12l2,-2v1h2v2h-2v1z"/>
+</vector>

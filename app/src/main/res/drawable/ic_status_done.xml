@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="22dp"
+    android:height="22dp"
+    android:viewportWidth="22"
+    android:viewportHeight="22">
+    <!-- Circle -->
+    <path
+        android:fillColor="#27AE60"
+        android:pathData="M11,1 C5.48,1 1,5.48 1,11 C1,16.52 5.48,21 11,21 C16.52,21 21,16.52 21,11 C21,5.48 16.52,1 11,1 Z"/>
+    <!-- Checkmark -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M9,15.59 L5.41,12 L4,13.41 L9,18.41 L20,7.41 L18.59,6 Z"/>
+</vector>

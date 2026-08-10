@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="@dimen/_72sdp"
+    android:layout_height="@dimen/_72sdp"
+    android:layout_marginEnd="@dimen/_8sdp">
+
+    <!-- Thumbnail -->
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/ivBatchThumb"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:background="@drawable/bg_tool_icon_circle" />
+
+    <!-- Status dot — bottom left -->
+    <View
+        android:id="@+id/viewStatusDot"
+        android:layout_width="@dimen/_10sdp"
+        android:layout_height="@dimen/_10sdp"
+        android:layout_gravity="bottom|start"
+        android:layout_margin="@dimen/_4sdp"
+        android:background="@drawable/bg_dot" />
+
+    <!-- Remove button — top right -->
+    <FrameLayout
+        android:id="@+id/ivBatchRemove"
+        android:layout_width="@dimen/_20sdp"
+        android:layout_height="@dimen/_20sdp"
+        android:layout_gravity="top|end"
+        android:layout_margin="@dimen/_2sdp"
+        android:background="@drawable/bg_drag_handle"
+        android:clickable="true"
+        android:focusable="true">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="@dimen/_12sdp"
+            android:layout_height="@dimen/_12sdp"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_close"
+            app:tint="@color/primary_blue" />
+
+    </FrameLayout>
+
+</FrameLayout>

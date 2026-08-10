@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--         APP NAME          -->
+    <string name="app_name">Image Master - Resizer Converter</string>
+    <string name="version_format">Version %s</string>
+
+    <!--     SCREEN TITLES         -->
+    <string name="title_splash">Splash</string>
+    <string name="title_onboarding">Welcome</string>
+    <string name="title_home">Home</string>
+    <string name="title_compressor">Image Compressor</string>
+    <string name="title_converter">Image Converter</string>
+    <string name="title_resizer">Image Resizer</string>
+    <string name="title_crop">Crop Image</string>
+    <string name="title_rotate">Rotate &amp; Flip</string>
+    <string name="title_batch">Batch Processing</string>
+    <string name="title_recent">Recent Files</string>
+    <string name="title_recent_files">Recent Files</string>
+    <string name="title_settings">Settings</string>
+    <string name="title_privacy">Privacy Policy</string>
+    <string name="title_privacy_policy">Privacy Policy</string>
+    <string name="title_about">About</string>
+
+    <!--      TOOL SUBTITLES       -->
+    <string name="tool_compressor_title">Image Compressor</string>
+    <string name="tool_compressor_sub">Reduce file size without losing quality</string>
+    <string name="tool_converter_title">Image Converter</string>
+    <string name="tool_converter_sub">Convert between image formats</string>
+    <string name="tool_resizer_title">Image Resizer</string>
+    <string name="tool_resizer_sub">Resize images to any dimension</string>
+    <string name="tool_crop_title">Crop Image</string>
+    <string name="tool_crop_sub">Crop images to any shape or size</string>
+    <string name="tool_rotate_title">Rotate Image</string>
+    <string name="tool_rotate_sub">Rotate or flip images easily</string>
+    <string name="tool_aspect_title">Aspect Ratio</string>
+    <string name="tool_aspect_sub">Adjust image aspect ratio</string>
+
+    <!--       ONBOARDING          -->
+    <string name="onboard_title_1">Compress Images</string>
+    <string name="onboard_desc_1">Reduce image file sizes without sacrificing visible quality. Save storage space and share faster.</string>
+    <string name="onboard_title_2">Convert Formats</string>
+    <string name="onboard_desc_2">Convert between JPG, PNG, WEBP, BMP and more. PDF to images supported.</string>
+    <string name="onboard_title_3">Resize Images</string>
+    <string name="onboard_desc_3">Resize to custom dimensions or use preset resolutions from VGA to 4K UHD.</string>
+    <string name="onboard_title_4">Batch Processing</string>
+    <string name="onboard_desc_4">Compress, convert or resize multiple images at once in the background.</string>
+    <string name="btn_skip">Skip</string>
+    <string name="btn_next">Next</string>
+    <string name="btn_get_started">Get Started</string>
+
+    <!--      PRIVACY POLICY       -->
+    <string name="privacy_policy_title">Privacy Policy</string>
+    <string name="privacy_policy_summary">This app requires access to your photos to compress and convert images. All processing is done locally on your device. We do not collect, upload, or share your images.</string>
+    <string name="accept">Accept &amp; Continue</string>
+    <string name="btn_accept">Accept &amp; Continue</string>
+    <string name="view_policy">View Full Policy</string>
+    <string name="privacy_policy_content">
+        ImageTool does not collect, transmit, or share any personal information or images.
+        All image processing operations are performed entirely on your device.
+        Your images are never uploaded to any server.
+    </string>
+
+    <!--      HOME SCREEN          -->
+    <string name="greeting">Good to see you! 👋</string>
+    <string name="greeting_sub">What would you like to do today?</string>
+    <string name="tools">Tools</string>
+    <string name="recent_files">Recent Files</string>
+    <string name="view_all">View All</string>
+    <string name="no_recent_files">No recently processed files yet</string>
+    <string name="batch_title">Batch Processing</string>
+    <string name="batch_sub">Convert or compress multiple images at once</string>
+    <string name="batch_processing">Batch Processing</string>
+    <string name="menu">Menu</string>
+    <string name="search">Search</string>
+    <string name="search_hint">Search images</string>
+
+    <!--      COMMON ACTIONS       -->
+    <string name="pick_image_hint">Tap to choose a photo from your gallery</string>
+    <string name="btn_pick_image">Pick Image</string>
+    <string name="change">Change</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="done">Done</string>
+    <string name="save">Save</string>
+    <string name="reset">Reset</string>
+    <string name="delete">Delete</string>
+    <string name="btn_share">Share</string>
+    <string name="share">Share</string>
+    <string name="coming_soon">Coming soon</string>
+    <string name="clear">Clear</string>
+    <string name="clear_all">Clear All</string>
+    <string name="clear_all_confirm">Are you sure you want to clear all recent files?</string>
+    <string name="before">Before</string>
+    <string name="after">After</string>
+
+    <!--       COMPRESSOR          -->
+    <string name="original_size_label">ORIGINAL SIZE</string>
+    <string name="predicted_size_label">PREDICTED SIZE</string>
+    <string name="label_original">Original</string>
+    <string name="label_compressed">Compressed</string>
+    <string name="slide_to_compare">Slide to compare quality</string>
+    <string name="compression_method">Compression Method</string>
+    <string name="method_percentage">Percentage</string>
+    <string name="method_target_size">Target Size</string>
+    <string name="method_preset">Preset</string>
+    <string name="compression_level">Compression Level</string>
+    <string name="quality_min_label">Smallest file</string>
+    <string name="quality_max_label">High Quality</string>
+    <string name="quick_presets">Quick Presets</string>
+    <string name="preset_small">Small (480p)</string>
+    <string name="preset_medium">Medium (720p)</string>
+    <string name="preset_large">Large (1080p)</string>
+    <string name="keep_metadata">Keep EXIF Metadata</string>
+    <string name="keep_metadata_hint">Preserve location, camera, and date info</string>
+    <string name="keep_original_format">Keep Original Format</string>
+    <string name="keep_original_format_hint">Don\'t convert to WebP</string>
+    <string name="compressing">Compressing image…</string>
+    <string name="btn_compress">Compress Now</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="compress_again">Compress Again</string>
+    <string name="result">Result</string>
+    <string name="quality_percent">%d%%</string>
+    <string name="saved_percent">Saved %d%%</string>
+    <string name="target_size">Target File Size</string>
+    <string name="target_size_hint">Compress until the file fits under a specific size</string>
+    <string name="target_kb_hint">Enter size in KB</string>
+    <string name="output_dimensions_preview">Output: %1$d × %2$d px</string>
+    <string name="custom_quality">Custom Quality</string>
+    <string name="custom_quality_hint">Drag to fine-tune the compression level</string>
+    <string name="quality_high">High · 90%</string>
+    <string name="quality_medium">Medium · 70%</string>
+    <string name="quality_low">Low · 40%</string>
+
+    <!--       CONVERTER           -->
+    <string name="output_format">Output Format</string>
+    <string name="output_quality">Quality</string>
+    <string name="output_quality_hint_jpeg">Higher quality = larger file size</string>
+    <string name="output_quality_hint_webp">WEBP lossy — higher quality = larger file</string>
+    <string name="png_lossless_note">PNG is lossless — quality setting does not apply</string>
+    <string name="btn_convert">Convert Image</string>
+    <string name="btn_convert_save">↕ Convert &amp; Save</string>
+    <string name="converting">Converting image…</string>
+    <string name="convert_again">Convert Again</string>
+    <string name="from">From</string>
+    <string name="to">To</string>
+    <string name="converted_size_format">Output size: %s</string>
+    <string name="pdf_success_format">%d pages extracted successfully</string>
+    <string name="conversion_settings">Conversion Settings</string>
+    <string name="resolution">Resolution</string>
+    <string name="maintain_aspect_ratio">Maintain aspect ratio</string>
+    <string name="queue_label">Queue</string>
+    <string name="add_more">Add more</string>
+    <string name="status_ready">Ready</string>
+    <string name="status_current">Current</string>
+    <string name="status_done">Done</string>
+    <string name="status_error">Error</string>
+    <string name="conversion_success">Image converted successfully!</string>
+    <string name="conversion_all_failed">All conversions failed</string>
+    <string name="conversion_partial">%1$d converted · %2$d failed</string>
+
+    <plurals name="file_count">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+    <plurals name="converting_files">
+        <item quantity="one">Converting %d selected file</item>
+        <item quantity="other">Converting %d selected files</item>
+    </plurals>
+
+    <!--         RESIZER           -->
+    <string name="preset_resolutions">Preset Resolutions</string>
+    <string name="preset_resolutions_hint">Tap a preset to auto-fill dimensions</string>
+    <string name="custom_dimensions">Custom Dimensions</string>
+    <string name="custom_dimensions_hint">Enter exact pixel dimensions below</string>
+    <string name="width_px">Width (px)</string>
+    <string name="height_px">Height (px)</string>
+    <string name="maintain_aspect_ratio_hint">Height adjusts automatically when width changes</string>
+    <string name="resize_by_percentage">Resize by Percentage</string>
+    <string name="resize_by_percentage_hint">Scale image relative to original size</string>
+    <string name="scale_down">Scale Down</string>
+    <string name="scale_up">Scale Up</string>
+    <string name="btn_resize">Resize Image</string>
+    <string name="resizing">Resizing image…</string>
+    <string name="resize_again">Resize Again</string>
+    <string name="resize_method">Resize Method</string>
+    <string name="mode_percentage">By Percentage</string>
+    <string name="mode_preset">Preset Size</string>
+    <string name="selected_preset">%1$s · %2$d × %3$d px</string>
+    <string name="select_preset_first">Please select a preset resolution first</string>
+    <string name="resize_success_detail">Resized to %1$s · %2$s</string>
+    <string name="resize_success">Image resized successfully!</string>
+
+    <!--          CROP             -->
+    <string name="aspect_ratio">Aspect Ratio</string>
+    <string name="aspect_free">Free</string>
+    <string name="aspect_original">Original</string>
+    <string name="aspect_square">1:1</string>
+    <string name="aspect_16_9">16:9</string>
+    <string name="aspect_4_3">4:3</string>
+    <string name="aspect_3_2">3:2</string>
+    <string name="aspect_9_16">9:16</string>
+    <string name="aspect_2_1">2:1</string>
+    <string name="rotate_flip">Rotate &amp; Flip</string>
+    <string name="rotate_left">Left 90°</string>
+    <string name="rotate_right">Right 90°</string>
+    <string name="flip_h">Flip H</string>
+    <string name="flip_v">Flip V</string>
+    <string name="fine_rotation">Fine Rotation</string>
+    <string name="fine_rotation_hint">Drag to straighten the image</string>
+    <string name="rotation_min">-45°</string>
+    <string name="rotation_max">+45°</string>
+    <string name="reset_rotation">Reset Rotation</string>
+    <string name="angle_format">%d°</string>
+    <string name="btn_crop">Crop &amp; Save</string>
+    <string name="cropping">Cropping image…</string>
+    <string name="crop_success_detail">Cropped successfully · %s</string>
+    <string name="crop_error">Could not crop — try adjusting the crop area</string>
+    <string name="crop_success">Image cropped successfully!</string>
+
+    <!--    ROTATE / FLIP          -->
+    <string name="btn_save_rotated">Save Image</string>
+    <string name="saving">Saving…</string>
+    <string name="rotate_success">Image saved successfully</string>
+
+    <!--      ASPECT RATIO         -->
+    <string name="ratio_separator">:</string>
+    <string name="fill_background">Fill Background</string>
+    <string name="fill_background_hint">Color for letterbox / pillarbox bars</string>
+    <string name="btn_save_aspect">Apply &amp; Save</string>
+    <string name="aspect_success">Aspect ratio applied successfully</string>
+
+    <!--        SETTINGS           -->
+    <string name="section_appearance">Appearance</string>
+    <string name="section_compression">Compression</string>
+    <string name="section_notifications">Notifications</string>
+    <string name="section_storage">Storage</string>
+    <string name="section_about">About</string>
+    <string name="setting_theme">Theme</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_system">System Default</string>
+    <string name="setting_default_quality">Default Quality</string>
+    <string name="setting_default_quality_hint">Applied when compressing images</string>
+    <string name="setting_notifications">Enable Notifications</string>
+    <string name="setting_notifications_hint">Show progress and completion alerts</string>
+    <string name="setting_save_location">Save Location</string>
+    <string name="setting_cache">Cache Size</string>
+    <string name="setting_reset">Reset All Data</string>
+    <string name="setting_reset_hint">Clears all files, history and settings</string>
+    <string name="clear_cache">Clear</string>
+    <string name="default_location">Pictures/Image Master</string>
+    <string name="settings_saved">Settings saved</string>
+    <string name="clear_cache_confirm">This will clear all temporary files. Continue?</string>
+    <string name="reset_confirm">This will delete all history, settings and cached files. This cannot be undone.</string>
+    <string name="reset_success">All data has been reset</string>
+
+    <!--          ABOUT            -->
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="about">About App</string>
+    <string name="total_compressed">Images Compressed</string>
+    <string name="total_converted">Images Converted</string>
+    <string name="total_resized">Images Resized</string>
+    <string name="space_saved">Space Saved</string>
+    <string name="btn_rate_app">Rate App</string>
+    <string name="btn_share_app">Share App</string>
+    <string name="btn_more_apps">More Apps</string>
+    <string name="btn_open_source">Open Source Libraries</string>
+    <string name="more_apps">More Apps</string>
+    <string name="settings">Settings</string>
+    <string name="rename">Rename</string>
+
+    <!--     BOTTOM NAVIGATION     -->
+    <string name="nav_home">Home</string>
+    <string name="nav_recent">Recent</string>
+    <string name="nav_settings">Settings</string>
+
+    <!--      STATUS / ERRORS      -->
+    <string name="compression_success">Image compressed successfully!</string>
+    <string name="operation_success">Operation completed successfully!</string>
+    <string name="invalid_dimensions">Please enter valid dimensions</string>
+    <string name="error_load_image">Failed to load image. Please try again.</string>
+    <string name="error_no_permission">Storage permission is required to access images</string>
+    <string name="error_invalid_kb">Enter a valid target size in KB</string>
+
+    <!--      BATCH PROCESSING     -->
+    <string name="image_count_format">%d images selected</string>
+    <string name="batch_progress_format">%d of %d processed</string>
+    <string name="batch_success_format">%d images processed successfully!</string>
+    <string name="batch_cancelled">Batch processing cancelled</string>
+
+    <!--       EMPTY STATES        -->
+    <string name="empty_recent_files">No recent files yet.\nStart compressing or converting images!</string>
+    <string name="empty_pick_image">Pick an image to get started</string>
+    <string name="empty_no_images">No images selected</string>
+
+    <string name="batch_pick_images">Select Multiple Images</string>
+    <string name="batch_pick_images_hint">Tap to pick images from your gallery</string>
+    <string name="batch_operation">Batch Operation</string>
+    <string name="batch_operation_hint">Choose what to do with all selected images</string>
+    <string name="batch_compress">Compress</string>
+    <string name="batch_convert">Convert</string>
+    <string name="batch_resize">Resize</string>
+
+    <string name="menu_clear_all">Clear All</string>
+    <string name="btn_start">Start Processing</string>
+    <string name="btn_start_compress">Compress All</string>
+    <string name="btn_start_convert">Convert All</string>
+    <string name="btn_start_resize">Resize All</string>
+
+    <string name="search_files_hint">Search files…</string>
+    <string name="cache_cleared">Cache cleared successfully</string>
+    <string name="pdf_merge_success">%d images merged into PDF successfully</string>
+    <string name="pdf_merge_hint">Multiple images will be merged into one PDF</string>
+
+    <!-- PDF mode strings -->
+    <string name="pdf_mode_label">PDF Output Mode</string>
+    <string name="pdf_mode_hint">Choose how your images are saved as PDF</string>
+    <string name="pdf_mode_merge">Merge</string>
+    <string name="pdf_mode_separate">Separate</string>
+    <string name="pdf_merge_selected_hint">All images will be merged into one PDF file</string>
+    <string name="pdf_separate_selected_hint">Each image will be saved as its own PDF file</string>
+
+    <string name="heic_not_supported">HEIC not supported on this device</string>
+    <string name="heic_api_required">HEIC encoding requires Android 9.0+</string>
+
+    <string name="splash_tagline">Compress · Convert · Resize</string>
+    <string name="sort_date">Date</string>
+    <string name="sort_size">Size</string>
+    <string name="file_deleted">File removed from recent</string>
+
+    <string name="btn_compress_all">Compress All</string>
+    <string name="btn_convert_all">Convert All</string>
+    <string name="btn_resize_all">Resize All</string>
+    <string name="batch_success">%d files processed successfully</string>
+    <string name="batch_all_failed">All files failed</string>
+    <string name="batch_partial">%d done · %d failed</string>
+
+    <string name="about_features">What can I do?</string>
+    <string name="about_your_stats">Your Usage Stats</string>
+    <string name="stat_compressed">Compressed</string>
+    <string name="stat_converted">Converted</string>
+    <string name="stat_saved">Space Saved</string>
+    <string name="rate_us">Rate Us ⭐</string>
+    <string name="share_app">Share App</string>
+
+    <string name="resize_min_label">10%</string>
+    <string name="resize_max_label">200%</string>
+    <string name="convert_quality_hint">Applies to JPG, WEBP formats</string>
+    <string name="output_format_hint">Each image will be converted to the selected format</string>
+    <string name="title_aspect_ratio">Aspect Ratio</string>
+    <string name="aspect_ratio_hint">Choose a preset or enter a custom ratio</string>
+    <string name="custom_ratio">Custom Ratio</string>
+    <string name="ratio_w">W</string>
+    <string name="ratio_h">H</string>
+    <string name="apply">Apply</string>
+    <string name="fill_mode">Fill Mode</string>
+    <string name="fill_mode_hint">Color to fill empty areas</string>
+    <string name="fill_black">Black</string>
+    <string name="fill_white">White</string>
+    <string name="fill_blur">Blur</string>
+    <string name="invalid_ratio">Please enter a valid ratio</string>
+    <string name="made_with_love">Made with ❤️ for image lovers</string>
+
+    <string name="tool_batch_title">Batch Processing</string>
+    <string name="tool_batch_sub">Process multiple images at once</string>
+
+    <string name="home_subtitle">Your image toolkit</string>
+    <string name="home_banner_title">Smart Image Tools</string>
+    <string name="home_banner_sub">Compress, convert, resize and more</string>
+    <string name="tools_label">Tools</string>
+    <string name="recent_files_label">Recent Files</string>
+    <string name="decline">Decline</string>
+</resources>

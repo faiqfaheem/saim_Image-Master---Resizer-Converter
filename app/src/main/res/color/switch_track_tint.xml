@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Checked → Electric Violet -->
+    <item android:color="#6C47FF" android:state_checked="true" android:state_enabled="true" />
+    <!-- Unchecked → soft violet grey -->
+    <item android:color="#C5BFDF" android:state_enabled="true" />
+    <!-- Disabled -->
+    <item android:color="#E8E4FF" />
+</selector>
