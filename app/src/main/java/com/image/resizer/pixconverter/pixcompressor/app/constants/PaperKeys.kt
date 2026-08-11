@@ -20,6 +20,7 @@ object PaperKeys {
     const val KEEP_EXIF_METADATA    = "key_keep_exif_metadata"
     const val NOTIFICATIONS_ENABLED = "key_notifications_enabled"
     const val SAVE_LOCATION         = "key_save_location"
+    const val SAVE_LOCATION_URI     = "key_save_location_uri"
 
     // ─── Onboarding & Privacy ─────────────────────────────────────────────────
     const val PRIVACY_ACCEPTED      = "key_privacy_accepted"

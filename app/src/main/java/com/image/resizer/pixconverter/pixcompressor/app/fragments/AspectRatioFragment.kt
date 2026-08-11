@@ -40,14 +40,14 @@ class AspectRatioFragment : BaseFragment() {
 
     // ─── State ───────────────────────────────────────────────────────────────
     private var selectedUri: Uri? = null
-    private var originalWidth  = 0
+    private var originalWidth = 0
     private var originalHeight = 0
-    private var targetRatioW   = 1f
-    private var targetRatioH   = 1f
+    private var targetRatioW = 1f
+    private var targetRatioH = 1f
     private var isUpdatingInputs = false
 
     private enum class FillMode { BLACK, WHITE, BLUR }
-    private var fillMode  = FillMode.BLACK
+    private var fillMode = FillMode.BLACK
     private var fillColor = Color.BLACK
 
     // ─── Media Pickers ───────────────────────────────────────────────────────
@@ -77,6 +77,7 @@ class AspectRatioFragment : BaseFragment() {
         setupClickListeners()
         observeViewModel()
     }
+
     private fun setupInsets() {
         InsetsHelper.applyStatusBar(binding.appBarLayout)
     }
@@ -88,15 +89,16 @@ class AspectRatioFragment : BaseFragment() {
     // ─── Chips ───────────────────────────────────────────────────────────────
     private fun setupChips() = with(binding) {
         chipOriginal.setOnCheckedChangeListener { _, c ->
-            if (c && originalWidth > 0)
+            if (c && originalWidth > 0 && originalHeight > 0) {
                 applyRatio(originalWidth.toFloat(), originalHeight.toFloat())
+            }
         }
         chipSquare.setOnCheckedChangeListener { _, c -> if (c) applyRatio(1f, 1f) }
-        chip169.setOnCheckedChangeListener   { _, c -> if (c) applyRatio(16f, 9f) }
-        chip43.setOnCheckedChangeListener    { _, c -> if (c) applyRatio(4f, 3f) }
-        chip32.setOnCheckedChangeListener    { _, c -> if (c) applyRatio(3f, 2f) }
-        chip916.setOnCheckedChangeListener   { _, c -> if (c) applyRatio(9f, 16f) }
-        chip21.setOnCheckedChangeListener    { _, c -> if (c) applyRatio(2f, 1f) }
+        chip169.setOnCheckedChangeListener { _, c -> if (c) applyRatio(16f, 9f) }
+        chip43.setOnCheckedChangeListener { _, c -> if (c) applyRatio(4f, 3f) }
+        chip32.setOnCheckedChangeListener { _, c -> if (c) applyRatio(3f, 2f) }
+        chip916.setOnCheckedChangeListener { _, c -> if (c) applyRatio(9f, 16f) }
+        chip21.setOnCheckedChangeListener { _, c -> if (c) applyRatio(2f, 1f) }
     }
 
     // ─── Custom inputs ───────────────────────────────────────────────────────
@@ -107,23 +109,36 @@ class AspectRatioFragment : BaseFragment() {
             override fun afterTextChanged(s: Editable?) {
                 if (isUpdatingInputs) return
                 val w = s?.toString()?.toFloatOrNull() ?: return
-                if (w > 0f) { targetRatioW = w; updateOutputBadge(); uncheckAllChips() }
+                if (w > 0f) {
+                    targetRatioW = w
+                    updateOutputBadge()
+                    uncheckAllChips()
+                }
             }
         })
+
         etRatioH.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, st: Int, c: Int, a: Int) {}
             override fun onTextChanged(s: CharSequence?, st: Int, b: Int, c: Int) {}
             override fun afterTextChanged(s: Editable?) {
                 if (isUpdatingInputs) return
                 val h = s?.toString()?.toFloatOrNull() ?: return
-                if (h > 0f) { targetRatioH = h; updateOutputBadge(); uncheckAllChips() }
+                if (h > 0f) {
+                    targetRatioH = h
+                    updateOutputBadge()
+                    uncheckAllChips()
+                }
             }
         })
+
         btnApplyRatio.setOnClickListener {
             val w = etRatioW.text?.toString()?.toFloatOrNull()
             val h = etRatioH.text?.toString()?.toFloatOrNull()
-            if (w != null && h != null && w > 0f && h > 0f) applyRatio(w, h)
-            else Snackbar.make(root, R.string.invalid_ratio, Snackbar.LENGTH_SHORT).show()
+            if (w != null && h != null && w > 0f && h > 0f) {
+                applyRatio(w, h)
+            } else {
+                Snackbar.make(root, R.string.invalid_ratio, Snackbar.LENGTH_SHORT).show()
+            }
         }
     }
 
@@ -131,28 +146,28 @@ class AspectRatioFragment : BaseFragment() {
     private fun setupFillSwatches() = with(binding) {
         swatchBlack.setOnClickListener { setFillMode(FillMode.BLACK) }
         swatchWhite.setOnClickListener { setFillMode(FillMode.WHITE) }
-        swatchBlur.setOnClickListener  { setFillMode(FillMode.BLUR) }
+        swatchBlur.setOnClickListener { setFillMode(FillMode.BLUR) }
         setFillMode(FillMode.BLACK)
     }
 
     private fun setFillMode(mode: FillMode) = with(binding) {
-        fillMode  = mode
+        fillMode = mode
         fillColor = when (mode) {
             FillMode.BLACK -> Color.BLACK
             FillMode.WHITE -> Color.WHITE
-            FillMode.BLUR  -> Color.BLACK
+            FillMode.BLUR -> Color.BLACK
         }
-        val sel   = R.drawable.bg_swatch_selected
+        val sel = R.drawable.bg_swatch_selected
         val unsel = R.drawable.bg_tab_unselected
         swatchBlack.setBackgroundResource(if (mode == FillMode.BLACK) sel else unsel)
         swatchWhite.setBackgroundResource(if (mode == FillMode.WHITE) sel else unsel)
-        swatchBlur.setBackgroundResource(if (mode == FillMode.BLUR)  sel else unsel)
+        swatchBlur.setBackgroundResource(if (mode == FillMode.BLUR) sel else unsel)
     }
 
     // ─── Click Listeners ─────────────────────────────────────────────────────
     private fun setupClickListeners() = with(binding) {
-        cardPickImage.setOnClickListener  { pickImage() }
-        tvChangeImage.setOnClickListener  { pickImage() }
+        cardPickImage.setOnClickListener { pickImage() }
+        tvChangeImage.setOnClickListener { pickImage() }
 
         btnSave.setOnClickListener {
             val uri = selectedUri ?: return@setOnClickListener
@@ -161,11 +176,11 @@ class AspectRatioFragment : BaseFragment() {
                 return@setOnClickListener
             }
             viewModel.applyAspectRatio(
-                sourceUri  = uri,
-                ratioW     = targetRatioW,
-                ratioH     = targetRatioH,
-                fillColor  = fillColor,
-                useBlur    = fillMode == FillMode.BLUR
+                sourceUri = uri,
+                ratioW = targetRatioW,
+                ratioH = targetRatioH,
+                fillColor = fillColor,
+                useBlur = fillMode == FillMode.BLUR
             )
         }
     }
@@ -185,18 +200,20 @@ class AspectRatioFragment : BaseFragment() {
         selectedUri = uri
         viewModel.loadImage(uri)
         with(binding) {
-            cardPickImage.visibility  = View.GONE
-            framePreview.visibility   = View.VISIBLE
+            cardPickImage.visibility = View.GONE
+            framePreview.visibility = View.VISIBLE
             layoutControls.visibility = View.VISIBLE
+            layoutBottomButton.visibility = View.VISIBLE
             imagePreview.load(uri) { crossfade(true) }
-            tvOutputBadge.visibility  = View.GONE
-            chipOriginal.isChecked    = true
+            tvOutputBadge.visibility = View.GONE
+            chipOriginal.isChecked = true
         }
     }
 
     // ─── Ratio helpers ───────────────────────────────────────────────────────
     private fun applyRatio(w: Float, h: Float) {
-        targetRatioW = w; targetRatioH = h
+        targetRatioW = w
+        targetRatioH = h
         isUpdatingInputs = true
         binding.etRatioW.setText(formatRatioValue(w))
         binding.etRatioH.setText(formatRatioValue(h))
@@ -208,26 +225,21 @@ class AspectRatioFragment : BaseFragment() {
         if (v == v.toLong().toFloat()) v.toLong().toString() else v.toString()
 
     private fun updateOutputBadge() {
-        if (originalWidth <= 0 || targetRatioW <= 0f || targetRatioH <= 0f) return
+        if (originalWidth <= 0 || originalHeight <= 0 || targetRatioW <= 0f || targetRatioH <= 0f) return
         val targetRatio = targetRatioW / targetRatioH
-        val origRatio   = originalWidth.toFloat() / originalHeight
-        val (outW, outH) = if (origRatio > targetRatio)
+        val origRatio = originalWidth.toFloat() / originalHeight
+        val (outW, outH) = if (origRatio > targetRatio) {
             originalWidth to (originalWidth / targetRatio).toInt()
-        else
+        } else {
             (originalHeight * targetRatio).toInt() to originalHeight
+        }
 
-        binding.tvOutputBadge.text       = "$outW × $outH"
+        binding.tvOutputBadge.text = "$outW × $outH"
         binding.tvOutputBadge.visibility = View.VISIBLE
     }
 
     private fun uncheckAllChips() = with(binding) {
-        chipOriginal.isChecked = false
-        chipSquare.isChecked   = false
-        chip169.isChecked     = false
-        chip43.isChecked      = false
-        chip32.isChecked      = false
-        chip916.isChecked     = false
-        chip21.isChecked      = false
+        chipGroupRatio.clearCheck()
     }
 
     // ─── ViewModel Observation ───────────────────────────────────────────────
@@ -238,7 +250,7 @@ class AspectRatioFragment : BaseFragment() {
                 launch {
                     viewModel.imageInfo.collect { info ->
                         info ?: return@collect
-                        originalWidth  = info.width
+                        originalWidth = info.width
                         originalHeight = info.height
                         binding.tvFileName.text = info.name
                         binding.tvOriginalDimensions.text = buildString {
@@ -246,7 +258,6 @@ class AspectRatioFragment : BaseFragment() {
                             append(" · ")
                             append(FileUtils.formatSize(info.size))
                         }
-                        // Set original ratio
                         targetRatioW = info.width.toFloat()
                         targetRatioH = info.height.toFloat()
                         updateOutputBadge()

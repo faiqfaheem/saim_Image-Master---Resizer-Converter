@@ -3,20 +3,23 @@ package com.image.resizer.pixconverter.pixcompressor.app.application
 import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
-import android.os.Build
 import android.util.Log
+import androidx.core.content.getSystemService
 import androidx.work.Configuration
+import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import com.image.resizer.pixconverter.pixcompressor.app.constants.AppConstants
 import com.image.resizer.pixconverter.pixcompressor.app.managers.LanguageManager
 import com.image.resizer.pixconverter.pixcompressor.app.managers.ThemeManager
 import com.image.resizer.pixconverter.pixcompressor.app.utils.PaperUtils
+import com.image.resizer.pixconverter.pixcompressor.app.workers.DailyNotificationWorker
 import io.paperdb.Paper
+import java.util.concurrent.TimeUnit
 
 class ImageCompressorConverterApp : Application(), Configuration.Provider {
 
     companion object {
-        /** Singleton instance for app-wide access */
         lateinit var instance: ImageCompressorConverterApp
             private set
     }
@@ -24,24 +27,13 @@ class ImageCompressorConverterApp : Application(), Configuration.Provider {
     override fun onCreate() {
         super.onCreate()
         instance = this
-
-        // Initialize PaperDB - lightweight NoSQL database
         Paper.init(this)
-
-        // Apply saved theme (Light / Dark / System)
         ThemeManager.applyTheme(PaperUtils.getTheme())
-
-        // Apply saved language
         LanguageManager.applyLanguage(this, PaperUtils.getLanguage())
-
-        // Create notification channels required for batch processing
         createNotificationChannels()
-
-        // Initialize WorkManager with custom configuration
         WorkManager.initialize(this, workManagerConfiguration)
+        scheduleDailyNotification()
     }
-
-    // ─── WorkManager Configuration ────────────────────────────────────────────
 
     override val workManagerConfiguration: Configuration
         get() = Configuration.Builder()
@@ -49,39 +41,49 @@ class ImageCompressorConverterApp : Application(), Configuration.Provider {
             .setMaxSchedulerLimit(50)
             .build()
 
-    // ─── Notification Channels ────────────────────────────────────────────────
-
-    /**
-     * Creates all notification channels required by the app.
-     * Channels are only created on Android 8.0 (API 26) and above.
-     */
     private fun createNotificationChannels() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val notificationManager =
-                getSystemService(NOTIFICATION_SERVICE) as NotificationManager
+        val notificationManager = getSystemService<NotificationManager>() ?: return
 
-            // Batch Processing Channel
-            val batchChannel = NotificationChannel(
-                AppConstants.CHANNEL_BATCH_PROCESSING,
-                "Batch Processing",
-                NotificationManager.IMPORTANCE_LOW
-            ).apply {
-                description = "Shows progress for batch image operations"
-                setShowBadge(false)
-            }
-
-            // Completion Channel
-            val completionChannel = NotificationChannel(
-                AppConstants.CHANNEL_COMPLETION,
-                "Processing Complete",
-                NotificationManager.IMPORTANCE_DEFAULT
-            ).apply {
-                description = "Notifies when image processing is complete"
-            }
-
-            notificationManager.createNotificationChannels(
-                listOf(batchChannel, completionChannel)
-            )
+        // 1. Batch Progress Channel
+        val batchChannel = NotificationChannel(
+            AppConstants.CHANNEL_BATCH_PROCESSING,
+            "Batch Processing",
+            NotificationManager.IMPORTANCE_LOW
+        ).apply {
+            description = "Shows progress for batch image operations"
+            setShowBadge(false)
         }
+
+        // 2. Processing Complete Channel
+        val completionChannel = NotificationChannel(
+            AppConstants.CHANNEL_COMPLETION,
+            "Processing Complete",
+            NotificationManager.IMPORTANCE_DEFAULT
+        ).apply {
+            description = "Notifies when image processing is complete"
+        }
+
+        // 3. Daily Tip / Reminder Channel
+        val dailyChannel = NotificationChannel(
+            "daily_reminder_channel",
+            "Daily Tips & Updates",
+            NotificationManager.IMPORTANCE_DEFAULT
+        ).apply {
+            description = "Daily reminders to keep your photos compressed and optimized"
+        }
+
+        notificationManager.createNotificationChannels(
+            listOf(batchChannel, completionChannel, dailyChannel)
+        )
+    }
+
+    private fun scheduleDailyNotification() {
+        val dailyWorkRequest = PeriodicWorkRequestBuilder<DailyNotificationWorker>(
+            24, TimeUnit.HOURS).build()
+
+        WorkManager.getInstance(this).enqueueUniquePeriodicWork(
+            "DailyAppNotificationWork", ExistingPeriodicWorkPolicy.KEEP,
+            dailyWorkRequest
+        )
     }
 }

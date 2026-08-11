@@ -107,4 +107,4 @@ dependencies {
     // ExifInterface & DocumentFile
     implementation(libs.androidx.exifinterface)
     implementation(libs.androidx.documentfile)
-    implementation("com.tbuonomo:dotsindicator:5.1.1")}
+}

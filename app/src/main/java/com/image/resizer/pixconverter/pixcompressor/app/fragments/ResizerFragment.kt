@@ -1,5 +1,6 @@
 package com.image.resizer.pixconverter.pixcompressor.app.fragments
 
+import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -7,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.SavedStateViewModelFactory
@@ -28,17 +30,20 @@ import com.image.resizer.pixconverter.pixcompressor.app.viewmodel.ResizerViewMod
 import kotlinx.coroutines.launch
 
 class ResizerFragment : BaseFragment() {
+
     private var _binding: FragmentResizerBinding? = null
     private val binding get() = _binding!!
 
     private val viewModel: ResizerViewModel by viewModels {
         SavedStateViewModelFactory(requireActivity().application, this)
     }
+
     private var selectedUri: Uri? = null
     private var originalWidth: Int = 0
     private var originalHeight: Int = 0
     private var isModePercentage = true
     private var selectedPreset: ImageResizer.ResolutionPreset? = null
+
     private val pickMedia = registerForActivityResult(
         ActivityResultContracts.PickVisualMedia()
     ) { uri -> uri?.let { onImageSelected(it) } }
@@ -80,22 +85,51 @@ class ResizerFragment : BaseFragment() {
 
     private fun selectMode(percentage: Boolean) = with(binding) {
         isModePercentage = percentage
-        val selectedColor = requireContext().getColor(R.color.primary_blue)
-        val transparent = android.graphics.Color.TRANSPARENT
-        btnModePercentage.setBackgroundColor(if (percentage) selectedColor else transparent)
-        btnModePreset.setBackgroundColor(if (!percentage) selectedColor else transparent)
+
+        val primaryColor = ContextCompat.getColor(requireContext(), R.color.primary_blue)
+        val transparentColor = ContextCompat.getColor(requireContext(), android.R.color.transparent)
+        val textColorPrimary = ContextCompat.getColor(requireContext(), android.R.color.white)
+        val textColorSecondary = primaryColor
+
+        if (percentage) {
+            btnModePercentage.backgroundTintList = ColorStateList.valueOf(primaryColor)
+            btnModePercentage.setTextColor(textColorPrimary)
+            btnModePercentage.strokeWidth = 0
+
+            btnModePreset.backgroundTintList = ColorStateList.valueOf(transparentColor)
+            btnModePreset.setTextColor(textColorSecondary)
+            btnModePreset.strokeWidth = (1 * resources.displayMetrics.density).toInt()
+            btnModePreset.strokeColor = ColorStateList.valueOf(primaryColor)
+        } else {
+            btnModePreset.backgroundTintList = ColorStateList.valueOf(primaryColor)
+            btnModePreset.setTextColor(textColorPrimary)
+            btnModePreset.strokeWidth = 0
+
+            btnModePercentage.backgroundTintList = ColorStateList.valueOf(transparentColor)
+            btnModePercentage.setTextColor(textColorSecondary)
+            btnModePercentage.strokeWidth = (1 * resources.displayMetrics.density).toInt()
+            btnModePercentage.strokeColor = ColorStateList.valueOf(primaryColor)
+        }
+
         panelPercentage.visibility = if (percentage) View.VISIBLE else View.GONE
         panelPreset.visibility = if (!percentage) View.VISIBLE else View.GONE
+
+        if (percentage) {
+            updatePercentPreview(sliderPercent.value.toInt())
+        } else {
+            tvSelectedPreset.visibility = if (selectedPreset != null) View.VISIBLE else View.GONE
+        }
     }
+
     private fun setupPercentageSlider() = with(binding) {
         tvPercentValue.text = getString(R.string.quality_percent, sliderPercent.value.toInt())
-        sliderPercent.addOnChangeListener { _, value, fromUser ->
-            if (!fromUser) return@addOnChangeListener
+        sliderPercent.addOnChangeListener { _, value, _ ->
             val percent = value.toInt()
             tvPercentValue.text = getString(R.string.quality_percent, percent)
             updatePercentPreview(percent)
         }
     }
+
     private fun updatePercentPreview(percent: Int) = with(binding) {
         if (originalWidth <= 0 || originalHeight <= 0) return
         val newW = (originalWidth * percent / 100f).toInt().coerceAtLeast(1)
@@ -104,6 +138,7 @@ class ResizerFragment : BaseFragment() {
         tvPercentDimensionPreview.text =
             getString(R.string.output_dimensions_preview, newW, newH)
     }
+
     private fun buildPresetChips(presets: List<ImageResizer.ResolutionPreset>) = with(binding) {
         layoutPresetChips.removeAllViews()
         val chipMargin = (6 * resources.displayMetrics.density).toInt()
@@ -116,12 +151,15 @@ class ResizerFragment : BaseFragment() {
 
                 setOnCheckedChangeListener { _, checked ->
                     if (!checked) return@setOnCheckedChangeListener
+
                     (0 until layoutPresetChips.childCount).forEach { i ->
                         val sibling = layoutPresetChips.getChildAt(i) as? Chip
                         if (sibling != this) sibling?.isChecked = false
                     }
+
                     selectedPreset = preset
                     viewModel.setTargetDimensions(preset.width, preset.height)
+
                     tvSelectedPreset.visibility = View.VISIBLE
                     tvSelectedPreset.text = getString(
                         R.string.selected_preset, preset.label, preset.width, preset.height
@@ -132,10 +170,12 @@ class ResizerFragment : BaseFragment() {
                 android.widget.LinearLayout.LayoutParams.WRAP_CONTENT,
                 android.widget.LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply { marginEnd = chipMargin }
+
             chip.layoutParams = params
             layoutPresetChips.addView(chip)
         }
     }
+
     private fun setupClickListeners() = with(binding) {
         cardPickImage.setOnClickListener { pickImage() }
         tvChangeImage.setOnClickListener { pickImage() }
@@ -149,17 +189,19 @@ class ResizerFragment : BaseFragment() {
             if (isModePercentage) {
                 viewModel.resizeByPercent(uri, sliderPercent.value.toInt())
             } else {
-                if (selectedPreset == null) {
+                val preset = selectedPreset
+                if (preset == null) {
                     Snackbar.make(root, R.string.select_preset_first, Snackbar.LENGTH_SHORT).show()
                     return@setOnClickListener
                 }
-                viewModel.setTargetDimensions(selectedPreset!!.width, selectedPreset!!.height)
+                viewModel.setTargetDimensions(preset.width, preset.height)
                 viewModel.resize(uri)
             }
         }
 
         btnCancel.setOnClickListener { viewModel.cancel() }
     }
+
     private fun pickImage() {
         try {
             pickMedia.launch(
@@ -173,6 +215,7 @@ class ResizerFragment : BaseFragment() {
     private fun onImageSelected(uri: Uri) {
         selectedUri = uri
         selectedPreset = null
+
         with(binding) {
             cardPickImage.visibility = View.GONE
             cardPreview.visibility = View.VISIBLE
@@ -183,6 +226,11 @@ class ResizerFragment : BaseFragment() {
             tvPercentDimensionPreview.visibility = View.GONE
             imagePreview.load(uri) { crossfade(true) }
         }
+
+        for (i in 0 until binding.layoutPresetChips.childCount) {
+            (binding.layoutPresetChips.getChildAt(i) as? Chip)?.isChecked = false
+        }
+
         viewModel.loadImage(uri)
     }
 
@@ -198,7 +246,9 @@ class ResizerFragment : BaseFragment() {
                         binding.tvFileName.text = info.name
                         binding.tvOriginalSize.text = FileUtils.formatSize(info.size)
                         binding.tvOriginalDimensions.text = info.resolution
-                        updatePercentPreview(binding.sliderPercent.value.toInt())
+                        if (isModePercentage) {
+                            updatePercentPreview(binding.sliderPercent.value.toInt())
+                        }
                     }
                 }
 
@@ -257,8 +307,10 @@ class ResizerFragment : BaseFragment() {
     private fun showSuccessSnackbar(result: ResizeResult) {
         Snackbar.make(
             binding.root,
-            getString(R.string.resize_success_detail,
-                result.newDimensionsLabel, FileUtils.formatSize(result.resizedSize)),
+            getString(
+                R.string.resize_success_detail,
+                result.newDimensionsLabel, FileUtils.formatSize(result.resizedSize)
+            ),
             Snackbar.LENGTH_LONG
         ).setAction(R.string.btn_share) {
             ShareUtils.shareImage(requireContext(), result.resizedUri)

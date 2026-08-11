@@ -25,9 +25,16 @@ import kotlin.math.log10
 import kotlin.math.pow
 
 object FileUtils {
-
     private const val TAG = "FileUtils"
 
+    fun getFolderPathFromUri(context: Context, uri: Uri): String {
+        val path = uri.path ?: return "Pictures/Image Master"
+        return when {
+            path.contains("primary:") -> path.substringAfter("primary:").replace("/", " / ")
+            path.contains("document/") -> path.substringAfter("document/").replace(":", " / ")
+            else -> "Custom Directory"
+        }
+    }
     fun getFileName(context: Context, uri: Uri): String {
         var name = ""
         runCatching {

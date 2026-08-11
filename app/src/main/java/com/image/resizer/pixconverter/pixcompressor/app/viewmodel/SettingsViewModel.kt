@@ -15,14 +15,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class SettingsViewModel(application: Application) : AndroidViewModel(application) {
-
-    // ─── Settings State ───────────────────────────────────────────────────────
-
     private val _settings = MutableStateFlow<SettingsModel?>(null)
     val settings: StateFlow<SettingsModel?> = _settings.asStateFlow()
-
-    // ─── Cache Size ───────────────────────────────────────────────────────────
-
     private val _cacheSize = MutableStateFlow("0 KB")
     val cacheSize: StateFlow<String> = _cacheSize.asStateFlow()
 
@@ -30,13 +24,10 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         loadSettings()
         loadCacheSize()
     }
-
-    // ─── Load ─────────────────────────────────────────────────────────────────
-
     private fun loadSettings() {
         viewModelScope.launch {
             runCatching {
-                withContext(Dispatchers.Main) { PaperUtils.getSettings() }
+                withContext(Dispatchers.IO) { PaperUtils.getSettings() }
             }.onSuccess { _settings.value = it }
         }
     }
@@ -55,11 +46,9 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    // ─── Save ─────────────────────────────────────────────────────────────────
-
     fun saveTheme(theme: String) {
         viewModelScope.launch {
-            withContext(Dispatchers.Main) {
+            withContext(Dispatchers.IO) {
                 runCatching { PaperUtils.saveTheme(theme) }
             }
             _settings.value = _settings.value?.copy(theme = theme)
@@ -68,7 +57,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
 
     fun saveQuality(quality: Int) {
         viewModelScope.launch {
-            withContext(Dispatchers.Main) {
+            withContext(Dispatchers.IO) {
                 runCatching { PaperUtils.saveCompressionQuality(quality) }
             }
             _settings.value = _settings.value?.copy(compressionQuality = quality)
@@ -77,7 +66,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
 
     fun saveKeepExif(keep: Boolean) {
         viewModelScope.launch {
-            withContext(Dispatchers.Main) {
+            withContext(Dispatchers.IO) {
                 runCatching { PaperUtils.saveKeepExifMetadata(keep) }
             }
             _settings.value = _settings.value?.copy(keepExifMetadata = keep)
@@ -86,14 +75,27 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
 
     fun saveNotificationsEnabled(enabled: Boolean) {
         viewModelScope.launch {
-            withContext(Dispatchers.Main) {
+            withContext(Dispatchers.IO) {
                 runCatching { PaperUtils.saveNotificationsEnabled(enabled) }
             }
             _settings.value = _settings.value?.copy(notificationsEnabled = enabled)
         }
     }
 
-    // ─── Actions ──────────────────────────────────────────────────────────────
+    fun saveSaveLocation(treeUriString: String, displayPath: String) {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                runCatching {
+                    PaperUtils.saveSaveLocationUri(treeUriString)
+                    PaperUtils.saveSaveLocation(displayPath)
+                }
+            }
+            _settings.value = _settings.value?.copy(
+                saveLocationUri = treeUriString,
+                saveLocation = displayPath
+            )
+        }
+    }
 
     fun clearCache(context: Context) {
         viewModelScope.launch {
@@ -106,7 +108,7 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
 
     fun resetAllData() {
         viewModelScope.launch {
-            withContext(Dispatchers.Main) {
+            withContext(Dispatchers.IO) {
                 runCatching { PaperUtils.resetAllData() }
             }
             loadSettings()

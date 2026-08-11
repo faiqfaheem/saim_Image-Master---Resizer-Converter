@@ -1,9 +1,12 @@
 package com.image.resizer.pixconverter.pixcompressor.app.fragments
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -18,17 +21,47 @@ import com.image.resizer.pixconverter.pixcompressor.app.BuildConfig
 import com.image.resizer.pixconverter.pixcompressor.app.R
 import com.image.resizer.pixconverter.pixcompressor.app.constants.AppConstants
 import com.image.resizer.pixconverter.pixcompressor.app.databinding.FragmentSettingsBinding
+import com.image.resizer.pixconverter.pixcompressor.app.utils.FileUtils
 import com.image.resizer.pixconverter.pixcompressor.app.utils.InsetsHelper
 import com.image.resizer.pixconverter.pixcompressor.app.viewmodel.SettingsViewModel
 import kotlinx.coroutines.launch
 
 class SettingsFragment : Fragment() {
+
     private var _binding: FragmentSettingsBinding? = null
     private val binding get() = _binding!!
+
     private val viewModel: SettingsViewModel by viewModels {
         SavedStateViewModelFactory(requireActivity().application, this)
     }
+
     private var currentThemeMode: String? = null
+
+    // Register Document Tree Picker for Folder Selection
+    private val selectFolderLauncher = registerForActivityResult(
+        ActivityResultContracts.OpenDocumentTree()
+    ) { uri: Uri? ->
+        uri?.let { folderUri ->
+            // Persist access permissions across reboots
+            val takeFlags: Int = Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                    Intent.FLAG_GRANT_WRITE_URI_PERMISSION
+
+            requireContext().contentResolver.takePersistableUriPermission(
+                folderUri,
+                takeFlags
+            )
+
+            // Convert Uri to readable path display name & save to ViewModel
+            val displayPath = FileUtils.getFolderPathFromUri(requireContext(), folderUri)
+            viewModel.saveSaveLocation(folderUri.toString(), displayPath)
+
+            Snackbar.make(
+                binding.root,
+                getString(R.string.settings_saved),
+                Snackbar.LENGTH_SHORT
+            ).show()
+        }
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -59,7 +92,7 @@ class SettingsFragment : Fragment() {
 
     private fun setupClickListeners() = with(binding) {
         toggleGroupTheme.addOnButtonCheckedListener { _, checkedId, isChecked ->
-            if (!isChecked) return@addOnButtonCheckedListener // Ignore uncheck events
+            if (!isChecked) return@addOnButtonCheckedListener
 
             val selectedTheme = when (checkedId) {
                 R.id.btnThemeLight -> AppConstants.THEME_LIGHT
@@ -94,8 +127,9 @@ class SettingsFragment : Fragment() {
             }
         }
 
+        // Functional Save Location Picker
         btnSaveLocation.setOnClickListener {
-            Snackbar.make(root, R.string.coming_soon, Snackbar.LENGTH_SHORT).show()
+            selectFolderLauncher.launch(null)
         }
 
         btnClearCache.setOnClickListener {

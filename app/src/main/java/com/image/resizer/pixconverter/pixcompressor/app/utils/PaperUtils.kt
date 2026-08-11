@@ -9,8 +9,6 @@ import io.paperdb.Paper
 object PaperUtils {
 
     private const val TAG = "PaperUtils"
-
-    // ─── Safe read helper ─────────────────────────────────────────────────────
     private inline fun <reified T> safeRead(key: String, default: T): T {
         return try {
             Paper.book().read<T>(key, default) ?: default
@@ -28,8 +26,6 @@ object PaperUtils {
         }
     }
 
-    // ─── Recent Files ─────────────────────────────────────────────────────────
-
     fun addRecentFile(file: RecentFile) {
         try {
             val current = getRecentFiles().toMutableList()
@@ -45,7 +41,6 @@ object PaperUtils {
 
     fun getRecentFiles(): List<RecentFile> {
         return try {
-            // Read as ArrayList — avoids Kryo type erasure returning null for List<T>
             val list = safeRead(PaperKeys.KEY_RECENT_FILES, ArrayList<RecentFile>())
             Log.d(TAG, "getRecentFiles ✓ count=${list.size}")
             list
@@ -69,26 +64,32 @@ object PaperUtils {
         safeWrite(PaperKeys.KEY_RECENT_FILES, ArrayList<RecentFile>())
     }
 
-    // ─── Stats ────────────────────────────────────────────────────────────────
-
     fun incrementTotalCompressed() {
-        safeWrite(PaperKeys.KEY_TOTAL_COMPRESSED,
-            safeRead(PaperKeys.KEY_TOTAL_COMPRESSED, 0) + 1)
+        safeWrite(
+            PaperKeys.KEY_TOTAL_COMPRESSED,
+            safeRead(PaperKeys.KEY_TOTAL_COMPRESSED, 0) + 1
+        )
     }
 
     fun incrementTotalConverted() {
-        safeWrite(PaperKeys.KEY_TOTAL_CONVERTED,
-            safeRead(PaperKeys.KEY_TOTAL_CONVERTED, 0) + 1)
+        safeWrite(
+            PaperKeys.KEY_TOTAL_CONVERTED,
+            safeRead(PaperKeys.KEY_TOTAL_CONVERTED, 0) + 1
+        )
     }
 
     fun incrementTotalResized() {
-        safeWrite(PaperKeys.KEY_TOTAL_RESIZED,
-            safeRead(PaperKeys.KEY_TOTAL_RESIZED, 0) + 1)
+        safeWrite(
+            PaperKeys.KEY_TOTAL_RESIZED,
+            safeRead(PaperKeys.KEY_TOTAL_RESIZED, 0) + 1
+        )
     }
 
     fun addSavedSpace(bytes: Long) {
-        safeWrite(PaperKeys.KEY_SAVED_SPACE,
-            safeRead(PaperKeys.KEY_SAVED_SPACE, 0L) + bytes)
+        safeWrite(
+            PaperKeys.KEY_SAVED_SPACE,
+            safeRead(PaperKeys.KEY_SAVED_SPACE, 0L) + bytes
+        )
     }
 
     fun getTotalCompressed(): Int  = safeRead(PaperKeys.KEY_TOTAL_COMPRESSED, 0)
@@ -96,10 +97,29 @@ object PaperUtils {
     fun getTotalResized(): Int     = safeRead(PaperKeys.KEY_TOTAL_RESIZED, 0)
     fun getTotalSavedSpace(): Long = safeRead(PaperKeys.KEY_SAVED_SPACE, 0L)
 
-    // ─── Settings ─────────────────────────────────────────────────────────────
+    fun getSettings(): SettingsModel {
+        val storedModel = safeRead<SettingsModel?>(PaperKeys.SETTINGS, null)
+        return storedModel ?: SettingsModel(
+            theme = getTheme(),
+            language = getLanguage(),
+            saveLocation = getSaveLocation(),
+            saveLocationUri = getSaveLocationUri(),
+            compressionQuality = getCompressionQuality(),
+            keepExifMetadata = getKeepExifMetadata(),
+            notificationsEnabled = getNotificationsEnabled()
+        )
+    }
 
-    fun getSettings(): SettingsModel   = safeRead(PaperKeys.SETTINGS, SettingsModel())
-    fun saveSettings(s: SettingsModel) = safeWrite(PaperKeys.SETTINGS, s)
+    fun saveSettings(s: SettingsModel) {
+        safeWrite(PaperKeys.SETTINGS, s)
+        saveTheme(s.theme)
+        saveLanguage(s.language)
+        saveSaveLocation(s.saveLocation)
+        saveSaveLocationUri(s.saveLocationUri)
+        saveCompressionQuality(s.compressionQuality)
+        saveKeepExifMetadata(s.keepExifMetadata)
+        saveNotificationsEnabled(s.notificationsEnabled)
+    }
 
     fun getTheme(): String         = safeRead(PaperKeys.THEME, "system")
     fun saveTheme(v: String)       = safeWrite(PaperKeys.THEME, v)
@@ -119,15 +139,14 @@ object PaperUtils {
     fun getSaveLocation(): String      = safeRead(PaperKeys.SAVE_LOCATION, "")
     fun saveSaveLocation(v: String)    = safeWrite(PaperKeys.SAVE_LOCATION, v)
 
-    // ─── Privacy & Onboarding ─────────────────────────────────────────────────
+    fun getSaveLocationUri(): String   = safeRead(PaperKeys.SAVE_LOCATION_URI, "")
+    fun saveSaveLocationUri(v: String) = safeWrite(PaperKeys.SAVE_LOCATION_URI, v)
 
     fun isPrivacyAccepted(): Boolean      = safeRead(PaperKeys.PRIVACY_ACCEPTED, false)
     fun setPrivacyAccepted(v: Boolean)    = safeWrite(PaperKeys.PRIVACY_ACCEPTED, v)
 
     fun isOnboardingCompleted(): Boolean  = safeRead(PaperKeys.ONBOARDING_COMPLETED, false)
     fun saveOnboardingCompleted(v: Boolean) = safeWrite(PaperKeys.ONBOARDING_COMPLETED, v)
-
-    // ─── Reset ────────────────────────────────────────────────────────────────
 
     fun resetAllData() {
         try {
