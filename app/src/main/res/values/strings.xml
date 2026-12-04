@@ -96,6 +96,51 @@
     <string name="after">After</string>
 
     <!--       COMPRESSOR          -->
+    <string name="compressor_subtitle">Shrink file size, preserve clarity</string>
+    <string name="compressor_pick_title">Select Photo to Compress</string>
+    <string name="compressor_pick_cta">Choose from Gallery</string>
+    <string name="compressor_supported_formats">JPG · PNG · WEBP · HEIC</string>
+    <string name="compressor_feat_1_title">Up to 90%</string>
+    <string name="compressor_feat_1_sub">Smaller size</string>
+    <string name="compressor_feat_2_title">Live Split</string>
+    <string name="compressor_feat_2_sub">Compare quality</string>
+    <string name="compressor_feat_3_title">100% Local</string>
+    <string name="compressor_feat_3_sub">Private &amp; fast</string>
+    <string name="compressor_tip_title">3 Smart Compression Modes</string>
+    <string name="compressor_tip_sub">Fine-tune by quality slider, hit an exact KB target size, or pick a quick resolution preset.</string>
+    <string name="compressor_result_saved">Compressed &amp; Saved</string>
+    <string name="compressor_saved_amount">Saved %s</string>
+    <string name="compressor_new_image">New Photo</string>
+    <string name="compressed_size_label">COMPRESSED SIZE</string>
+    <string name="quality_tag_high">High Quality</string>
+    <string name="quality_tag_balanced">Balanced</string>
+    <string name="quality_tag_compact">Compact</string>
+    <string name="quality_tag_ultra_small">Max Savings</string>
+    <string name="method_target_short">Target KB</string>
+    <string name="method_quality_short">Quality %</string>
+    <string name="method_preset_short">Presets</string>
+    <string name="preset_card_compact_title">Compact</string>
+    <string name="preset_card_compact_sub">40% · Smallest</string>
+    <string name="preset_card_balanced_title">Balanced</string>
+    <string name="preset_card_balanced_sub">70% · Smart</string>
+    <string name="preset_card_high_title">High</string>
+    <string name="preset_card_high_sub">90% · Crisp</string>
+    <string name="preset_best_badge">BEST</string>
+    <string name="compressor_advanced_options">Advanced Options</string>
+    <string name="compressor_est_output_label">EST. OUTPUT</string>
+    <string name="compressor_final_output_label">COMPRESSED</string>
+    <string name="compressor_saves_approx">Saves ~%s</string>
+    <string name="compressor_overlay_original">Original · %s</string>
+    <string name="compressor_overlay_compressed">Compressed · %s</string>
+    <string name="compressor_opt_exif_on">EXIF On</string>
+    <string name="compressor_opt_exif_off">EXIF Off</string>
+    <string name="compressor_opt_format_orig">Original Format</string>
+    <string name="compressor_opt_format_webp">Auto WebP</string>
+    <string name="compressor_fullscreen">Fullscreen compare</string>
+    <string name="quick_target_100kb">100 KB</string>
+    <string name="quick_target_250kb">250 KB</string>
+    <string name="quick_target_500kb">500 KB</string>
+    <string name="quick_target_1mb">1 MB</string>
     <string name="original_size_label">ORIGINAL SIZE</string>
     <string name="predicted_size_label">PREDICTED SIZE</string>
     <string name="label_original">Original</string>
@@ -286,7 +331,7 @@
 
     <!--      BATCH PROCESSING     -->
     <string name="image_count_format">%d images selected</string>
-    <string name="batch_progress_format">%d of %d processed</string>
+    <string name="batch_progress_format">%1$d of %2$d processed</string>
     <string name="batch_success_format">%d images processed successfully!</string>
     <string name="batch_cancelled">Batch processing cancelled</string>
 
@@ -335,7 +380,7 @@
     <string name="btn_resize_all">Resize All</string>
     <string name="batch_success">%d files processed successfully</string>
     <string name="batch_all_failed">All files failed</string>
-    <string name="batch_partial">%d done · %d failed</string>
+    <string name="batch_partial">%1$d done · %2$d failed</string>
 
     <string name="about_features">What can I do?</string>
     <string name="about_your_stats">Your Usage Stats</string>
@@ -366,10 +411,522 @@
     <string name="tool_batch_title">Batch Processing</string>
     <string name="tool_batch_sub">Process multiple images at once</string>
 
+    <string name="home_brand_title">Image Master</string>
     <string name="home_subtitle">Your image toolkit</string>
-    <string name="home_banner_title">Smart Image Tools</string>
-    <string name="home_banner_sub">Compress, convert, resize and more</string>
-    <string name="tools_label">Tools</string>
+    <string name="home_banner_title">Optimize Your Photos</string>
+    <string name="home_banner_sub">Shrink size, convert formats &amp; resize in seconds</string>
+    <string name="home_hero_pill_formats">13+ Formats</string>
+    <string name="home_hero_pill_private">On-Device</string>
+    <string name="home_hero_pill_batch">Batch &amp; ZIP</string>
+    <string name="home_saved_files_title">Saved Files</string>
+    <string name="home_saved_files_empty">View your processed photos &amp; PDFs</string>
+    <string name="home_saved_files_count">%d files saved on device</string>
+    <string name="home_quick_compress">Quick Compress</string>
+    <string name="home_offline_badge">100% Offline · Fast &amp; Private</string>
+    <string name="home_stats_badge">%1$d processed · %2$s saved</string>
+    <string name="home_tools_count">%d tools</string>
+    <string name="home_batch_badge">MULTI</string>
+    <string name="home_empty_recent_sub">Pick any tool above to optimize your first photo</string>
+    <string name="home_search_tools_hint">Search tools…</string>
+    <string name="home_no_tools_found">No matching tools found</string>
+    <string name="tools_label">Image Tools</string>
     <string name="recent_files_label">Recent Files</string>
     <string name="decline">Decline</string>
+
+    <!--     3D DRAWER & APP-WIDE STUDIO STRINGS     -->
+    <string name="drawer_section_navigate">Navigation</string>
+    <string name="drawer_section_more">More</string>
+    <string name="drawer_section_tools">Quick Tools</string>
+    <string name="drawer_saved_badge">%s saved</string>
+    <string name="drawer_offline_studio">Offline Photo Studio</string>
+    <string name="drawer_dark_mode">Dark</string>
+    <string name="drawer_light_mode">Light</string>
+
+    <string name="converter_subtitle">JPG · PNG · WEBP · HEIC · PDF</string>
+    <string name="converter_pick_title">Select Photos to Convert</string>
+    <string name="converter_pick_cta">Choose Photos</string>
+    <string name="converter_feat_1">13 Formats</string>
+    <string name="converter_feat_2">Multi-File</string>
+    <string name="converter_feat_3">PDF Merge</string>
+    <string name="clear_queue">Clear</string>
+    <string name="converter_dock_label">OUTPUT FORMAT</string>
+
+    <string name="resizer_subtitle">Percent scale, presets &amp; custom px</string>
+    <string name="resizer_pick_title">Select Photo to Resize</string>
+    <string name="resizer_mode_percent">Percent %</string>
+    <string name="resizer_mode_presets">Presets</string>
+    <string name="resizer_mode_custom">Custom px</string>
+    <string name="resizer_swap_dimensions">Swap</string>
+    <string name="resizer_output_label">NEW SIZE</string>
+
+    <string name="crop_subtitle">Frame, straighten &amp; flip</string>
+    <string name="crop_pick_title">Select Photo to Crop</string>
+
+    <string name="rotate_subtitle">90° turns, mirror &amp; straighten</string>
+    <string name="rotate_pick_title">Select Photo to Rotate</string>
+
+    <string name="aspect_subtitle">Fit for Instagram, YouTube &amp; Stories</string>
+    <string name="aspect_pick_title">Select Photo to Fit</string>
+    <string name="aspect_4_5">4:5</string>
+
+    <string name="batch_subtitle">Process multiple images in one go</string>
+    <string name="batch_pick_cta">Choose Multiple Photos</string>
+
+    <string name="recent_subtitle">Your saved &amp; optimized images</string>
+    <string name="filter_all">All</string>
+    <string name="filter_compressed">Compressed</string>
+    <string name="filter_converted">Converted</string>
+    <string name="filter_resized">Resized</string>
+
+    <string name="settings_subtitle">Theme, quality &amp; storage</string>
+
+    <!--     PHOTO INSPECTOR & TOOL CHAINING     -->
+    <string name="inspector_title">Photo Inspector</string>
+    <string name="inspector_resolution">RESOLUTION</string>
+    <string name="inspector_size_format">SIZE &amp; FORMAT</string>
+    <string name="inspector_megapixels">SENSOR &amp; RATIO</string>
+    <string name="inspector_camera">CAMERA</string>
+    <string name="inspector_unknown">Not available</string>
+    <string name="inspector_gps_safe">Privacy Safe · No GPS Tag</string>
+    <string name="inspector_gps_safe_sub">No location coordinates detected in this file</string>
+    <string name="inspector_gps_found">GPS Location Embedded</string>
+    <string name="inspector_gps_found_sub">Turn off Keep EXIF in Compressor to strip location</string>
+    <string name="inspector_strip_gps">Strip GPS</string>
+
+    <string name="chain_next_tool">Next Tool</string>
+    <string name="chain_sheet_title">Continue Editing</string>
+    <string name="chain_sheet_sub">Open this saved photo directly in another tool</string>
+    <string name="chain_crop">Crop</string>
+    <string name="chain_rotate">Rotate</string>
+    <string name="chain_aspect">Ratio</string>
+
+    <!--     TOOL UPGRADE STRINGS     -->
+    <string name="crop_circle_avatar">Circle</string>
+    <string name="crop_result_saved">Cropped &amp; Saved</string>
+    <string name="rotate_grid_toggle">Grid</string>
+    <string name="rotate_result_saved">Rotated &amp; Saved</string>
+    <string name="aspect_mode_fit">Fit (Bars)</string>
+    <string name="aspect_mode_fill">Fill (Crop)</string>
+    <string name="aspect_result_saved">Ratio Saved</string>
+    <string name="fill_navy">Navy</string>
+    <string name="fill_cream">Cream</string>
+    <string name="fill_rose">Rose</string>
+    <string name="resizer_quick_social">Quick Sizes</string>
+    <string name="resizer_quick_ig">IG 1080²</string>
+    <string name="resizer_quick_story">Story</string>
+    <string name="resizer_quick_yt">YT 720p</string>
+    <string name="resizer_quick_passport">Passport</string>
+    <string name="resizer_result_saved">Resized &amp; Saved</string>
+    <string name="converter_result_saved">Converted &amp; Saved</string>
+    <string name="batch_merge_pdf">Merge all into 1 PDF</string>
+    <string name="batch_merge_pdf_hint">Combines selected images into a single document</string>
+    <string name="batch_complete_title">Batch Complete</string>
+    <string name="batch_view_recent">View in Recent</string>
+    <string name="batch_queue_summary">%1$d files · %2$s</string>
+
+    <!--     CONVERTER FLAGSHIP UI STRINGS     -->
+    <string name="converter_feat_1_sub">JPG, PNG, WEBP…</string>
+    <string name="converter_feat_2_sub">Multi-file queue</string>
+    <string name="converter_feat_3_sub">Merge or split</string>
+    <string name="converter_tip_title">Fast Format &amp; PDF Studio</string>
+    <string name="converter_tip_sub">Convert single or batch photos between 7 formats, customize dimensions, or merge multiple images into one PDF.</string>
+    <string name="converter_from_label">SOURCE</string>
+    <string name="converter_to_label">TARGET FORMAT</string>
+    <string name="converter_fmt_jpg_sub">Universal</string>
+    <string name="converter_fmt_png_sub">Lossless</string>
+    <string name="converter_fmt_webp_sub">Web Small</string>
+    <string name="converter_fmt_pdf_sub">Document</string>
+    <string name="converter_fmt_heic_sub">Modern</string>
+    <string name="converter_fmt_bmp_sub">Uncompressed</string>
+    <string name="converter_fmt_tiff_sub">Print Pro</string>
+    <string name="converter_tag_jpg">Universal photo · Widest support</string>
+    <string name="converter_tag_png">Lossless clarity · Keeps transparency</string>
+    <string name="converter_tag_webp">Compact size · Ideal for web</string>
+    <string name="converter_tag_pdf">Shareable PDF · Merge or separate</string>
+    <string name="converter_tag_heic">High efficiency · Crisp &amp; light</string>
+    <string name="converter_tag_bmp">Raw uncompressed bitmap</string>
+    <string name="converter_tag_tiff">High-fidelity print archive</string>
+    <string name="converter_resize_optional">Custom Resolution</string>
+    <string name="converter_resize_original_badge">Original</string>
+    <string name="converter_reset_size">Reset</string>
+
+    <!--     RESIZER / CROP / ROTATE / ASPECT FLAGSHIP UI STRINGS     -->
+    <string name="resizer_supported_badge">PERCENT · HD/4K PRESETS · CUSTOM PX</string>
+    <string name="resizer_feat_1_title">Exact px</string>
+    <string name="resizer_feat_1_sub">Custom W × H</string>
+    <string name="resizer_feat_2_title">HD to 4K</string>
+    <string name="resizer_feat_2_sub">Smart presets</string>
+    <string name="resizer_feat_3_title">Social Ready</string>
+    <string name="resizer_feat_3_sub">IG, YT, Passport</string>
+    <string name="resizer_tip_title">Precision Pixel Scaling</string>
+    <string name="resizer_tip_sub">Scale by percentage, pick crisp HD/4K presets, or apply 1-tap social media &amp; passport sizes without distortion.</string>
+    <string name="resizer_orig_label">ORIGINAL</string>
+    <string name="resizer_target_label">NEW SIZE</string>
+    <string name="resizer_output_options">Output Options</string>
+    <string name="resizer_quick_ig_sub">1080 × 1080</string>
+    <string name="resizer_quick_story_sub">1080 × 1920</string>
+    <string name="resizer_quick_yt_sub">1280 × 720</string>
+    <string name="resizer_quick_pass_sub">600 × 600</string>
+
+    <string name="crop_supported_badge">FREE · CIRCLE &amp; ROUNDED DP · 1:1 · 16:9 · 9:16 · AVIF</string>
+    <string name="crop_feat_1_title">Circle &amp; Round</string>
+    <string name="crop_feat_1_sub">Transparent PNG</string>
+    <string name="crop_feat_2_title">Straighten</string>
+    <string name="crop_feat_2_sub">90° + ±45° live</string>
+    <string name="crop_feat_3_title">4 Formats</string>
+    <string name="crop_feat_3_sub">JPG, PNG, WEBP, AVIF</string>
+    <string name="crop_tip_title">WYSIWYG Studio Cropper</string>
+    <string name="crop_tip_sub">Drag corners, pinch anywhere to zoom, double-tap to reset, switch Pro Grids (Thirds / Golden / Diagonals), or export Circle &amp; Rounded transparent avatars.</string>
+    <string name="crop_tile_free_sub">Custom</string>
+    <string name="crop_tile_circle_sub">Avatar</string>
+    <string name="crop_tile_orig_sub">Source</string>
+    <string name="crop_tile_sq_sub">Square</string>
+    <string name="crop_tile_45_sub">IG Post</string>
+    <string name="crop_tile_169_sub">Video</string>
+    <string name="crop_tile_916_sub">Story</string>
+    <string name="crop_tile_43_sub">Classic</string>
+    <string name="crop_tile_32_sub">Photo</string>
+
+    <string name="rotate_supported_badge">90° TURN · AUTO-CROP STRAIGHTEN · MIRROR · AVIF</string>
+    <string name="rotate_feat_1_title">Auto-Crop</string>
+    <string name="rotate_feat_1_sub">No black edges</string>
+    <string name="rotate_feat_2_title">3 Pro Grids</string>
+    <string name="rotate_feat_2_sub">0.5° horizon</string>
+    <string name="rotate_feat_3_title">4 Formats</string>
+    <string name="rotate_feat_3_sub">JPG, PNG, WEBP, AVIF</string>
+    <string name="rotate_tip_title">Horizon Straighten Studio</string>
+    <string name="rotate_tip_sub">Straighten crooked horizons with 0.5° precision and Auto-Crop (zero black corners), cycle 3 alignment grids, hold to compare original, and export in JPG, PNG, WEBP, or AVIF.</string>
+
+    <string name="aspect_supported_badge">IG · YOUTUBE · REELS · AUTO COLOR · BLUR · AVIF</string>
+    <string name="aspect_feat_1_title">Auto &amp; Blur</string>
+    <string name="aspect_feat_1_sub">8 studio fills</string>
+    <string name="aspect_feat_2_title">Frame &amp; Crop</string>
+    <string name="aspect_feat_2_sub">Margins &amp; focus</string>
+    <string name="aspect_feat_3_title">4 Formats</string>
+    <string name="aspect_feat_3_sub">JPG, PNG, WEBP, AVIF</string>
+    <string name="aspect_tip_title">Social Canvas Studio</string>
+    <string name="aspect_tip_sub">Morph photos into 1:1, 4:5, 16:9, 9:16 or 21:9 with Auto ambient color, smooth Blur, studio margins, rounded corners, and Crop Focus control.</string>
+    <string name="aspect_tile_orig_sub">Source</string>
+    <string name="aspect_tile_sq_sub">IG Feed</string>
+    <string name="aspect_tile_45_sub">Portrait</string>
+    <string name="aspect_tile_169_sub">YouTube</string>
+    <string name="aspect_tile_916_sub">Reels</string>
+    <string name="aspect_tile_43_sub">Classic</string>
+    <string name="aspect_tile_32_sub">DSLR</string>
+    <string name="aspect_tile_21_sub">Banner</string>
+    <string name="aspect_dock_label">OUTPUT RATIO</string>
+
+    <!--     BATCH PROCESSING FLAGSHIP STRINGS     -->
+    <string name="batch_supported_badge">5 MODES · COMPRESS · CONVERT · RESIZE · ROTATE · ASPECT · ZIP</string>
+    <string name="batch_feat_1_title">5 Modes</string>
+    <string name="batch_feat_1_sub">All-in-one studio</string>
+    <string name="batch_feat_2_title">Target KB</string>
+    <string name="batch_feat_2_sub">Exact size limit</string>
+    <string name="batch_feat_3_title">ZIP &amp; Share</string>
+    <string name="batch_feat_3_sub">1-tap archive</string>
+    <string name="batch_tip_title">High-Speed Multi-Photo Studio</string>
+    <string name="batch_tip_sub">Compress dozens of photos to exact KB limits, convert 13 formats or merge 1 PDF, batch resize/rotate/aspect-frame, and bundle outputs into 1 ZIP.</string>
+    <string name="batch_rotate">Rotate</string>
+    <string name="btn_rotate_all">Rotate All</string>
+    <string name="batch_queue_label">SELECTED QUEUE</string>
+    <string name="batch_action_label">BATCH ACTION</string>
+    <string name="batch_share_all">Share All</string>
+    <string name="batch_dock_label">BATCH SUMMARY</string>
+    <string name="batch_compress_mode_quality">By Quality %</string>
+    <string name="batch_compress_mode_target">Target KB</string>
+    <string name="batch_resize_mode_percent">By Percent</string>
+    <string name="batch_resize_mode_maxedge">Max Edge px</string>
+    <string name="batch_rotate_cw">Right 90°</string>
+    <string name="batch_rotate_ccw">Left 90°</string>
+    <string name="batch_rotate_180">Turn 180°</string>
+    <string name="batch_flip_h">Mirror H</string>
+    <string name="batch_flip_v">Mirror V</string>
+    <string name="batch_duplicate_skipped">Skipped %d duplicate photo(s)</string>
+
+    <!--     OPTION A — SHARE SHEET, RECENT STUDIO & SETTINGS STRINGS     -->
+    <string name="shared_photo_sheet_title">Open Shared Photo In</string>
+    <string name="shared_photo_sheet_sub">Choose a studio tool to process your photo</string>
+
+    <string name="recent_toggle_layout">Switch grid or list view</string>
+    <string name="recent_select_all">All</string>
+    <string name="recent_deselect_all">Clear</string>
+    <string name="recent_selected_count">%d Selected</string>
+    <string name="recent_delete_selected_title">Delete %d files from history?</string>
+    <string name="recent_delete_selected_msg">This removes them from your recent files list.</string>
+    <string name="recent_saved_summary">%1$s saved across %2$d processed files</string>
+    <string name="recent_files_summary_only">%d processed files in history</string>
+    <string name="recent_tip_hold">Tap to preview · Long-press to multi-select</string>
+    <string name="recent_no_filter_matches">No matching files</string>
+    <string name="recent_no_filter_sub">Try another filter chip or clear your search query.</string>
+    <string name="recent_start_compressing">Open Image Compressor</string>
+    <string name="recent_inspect">Inspect</string>
+    <string name="recent_open">Open</string>
+    <string name="next_tool">Next Tool</string>
+    <string name="recent_pdf_tap_open">Tap preview or Open to view PDF</string>
+    <string name="filter_cropped">Cropped</string>
+    <string name="filter_rotated">Rotated</string>
+    <string name="filter_aspect">Aspect</string>
+
+    <string name="settings_offline_pill">100% OFFLINE · PRIVATE STUDIO</string>
+    <string name="settings_saved_banner">%s Saved</string>
+    <string name="settings_processed_banner">%d files processed locally</string>
+    <string name="setting_language">App Language</string>
+    <string name="setting_language_updated">Language set to %s</string>
+    <string name="setting_default_format">Default Export Format</string>
+    <string name="setting_default_format_hint">Preferred format for quick exports</string>
+    <string name="setting_filename_prefix">Filename Prefix</string>
+    <string name="setting_filename_prefix_hint">Prefix (letters, numbers, _ or -)</string>
+    <string name="setting_filename_prefix_helper">Example: IMG_MASTER_photo.jpg</string>
+    <string name="setting_edit">Edit</string>
+
+    <!--     13 FORMATS + PDF TO IMAGES STRINGS     -->
+    <string name="converter_fmt_avif_sub">Next-Gen</string>
+    <string name="converter_fmt_gif_sub">256-Color</string>
+    <string name="converter_fmt_ico_sub">Favicon</string>
+    <string name="converter_fmt_svg_sub">Web Wrap</string>
+    <string name="converter_fmt_psd_sub">Photoshop</string>
+    <string name="converter_fmt_tga_sub">3D / Game</string>
+    <string name="converter_fmt_pdf_full">PDF Document · Single or Multi-Page</string>
+    <string name="converter_tag_avif">AV1 next-gen · 20–30% smaller than WEBP</string>
+    <string name="converter_tag_gif">GIF89a · 256-color dithered palette</string>
+    <string name="converter_tag_ico">Windows &amp; browser Favicon (up to 256×256)</string>
+    <string name="converter_tag_svg">Standards-compliant SVG container for web &amp; Figma</string>
+    <string name="converter_tag_psd">Adobe Photoshop RGBA document (8-bit planar)</string>
+    <string name="converter_tag_tga">32-bit BGRA Targa with alpha (Unity / Blender)</string>
+    <string name="converter_pdf_to_img_title">PDF to Images</string>
+    <string name="converter_pdf_to_img_sub">Extract every PDF page into HD JPG, PNG, or WEBP</string>
+    <string name="converter_pick_pdf">Pick PDF</string>
+    <string name="converter_pdf_extract_format_title">Extract PDF Pages As</string>
+    <string name="converter_pdf_extracting">Extracting PDF pages…</string>
+    <string name="converter_pdf_extracted_success">Extracted %d page(s) to Pictures/Image Master</string>
+    <string name="converter_share_all_pages">Share Pages</string>
+    <string name="converter_badge_13">13 FORMATS · JPG · PNG · WEBP · AVIF · HEIC · GIF · ICO · PSD · TGA · SVG · PDF</string>
+    <string name="browse_all_files_cta">Browse Files (PSD · SVG · TGA · ICO · TIFF)</string>
+    <string name="picker_source_title">Select Image Source</string>
+    <string name="picker_source_gallery">Gallery Photos</string>
+    <string name="picker_source_files">Browse Files (PSD, SVG, TGA, ICO, TIFF…)</string>
+    <string name="btn_view_result">View</string>
+    <string name="viewer_zoom_hint">Pinch to zoom · Double-tap to zoom</string>
+    <string name="converter_success_single">%1$s to %2$s converted successfully</string>
+    <string name="converter_success_multi">%1$d files converted to %2$s successfully</string>
+    <string name="converter_result_title_format">%1$s → %2$s Converted</string>
+    <string name="converter_already_same_format">Already in %s format — choose another format</string>
+    <string name="converter_already_converted">Already converted (%1$s to %2$s)</string>
+
+    <!--     RESIZER PRO STUDIO STRINGS     -->
+    <string name="resizer_preset_cat_res">Resolution</string>
+    <string name="resizer_preset_cat_social">Social</string>
+    <string name="resizer_preset_cat_doc">ID &amp; Print</string>
+    <string name="resizer_unit_label">Unit</string>
+    <string name="resizer_dpi_label">Print DPI</string>
+    <string name="resizer_fit_mode_label">Fit Mode (No Distortion)</string>
+    <string name="resizer_fit_crop">Crop Fill</string>
+    <string name="resizer_fit_pad_white">Pad White</string>
+    <string name="resizer_fit_pad_black">Pad Black</string>
+    <string name="resizer_fit_stretch">Stretch</string>
+    <string name="resizer_max_kb_title">Limit Output File Size (Max KB)</string>
+    <string name="resizer_max_kb_hint">Auto-tune quality to stay under portal KB limit</string>
+    <string name="resizer_result_title_fmt">Resized %1$s (%2$s)</string>
+    <string name="resizer_success_exact">Resized %1$s → %2$s (%3$s)</string>
+    <string name="resizer_already_resized">Already resized (%1$s · %2$s)</string>
+    <string name="resizer_width_unit">Width (%s)</string>
+    <string name="resizer_height_unit">Height (%s)</string>
+
+    <!--     CROP PRO STUDIO STRINGS     -->
+    <string name="crop_rounded_avatar">Round</string>
+    <string name="crop_tile_rounded_sub">Squircle</string>
+    <string name="aspect_2_3">2:3</string>
+    <string name="crop_tile_23_sub">Print</string>
+    <string name="crop_grid_thirds">Grid: Rule of Thirds (3×3)</string>
+    <string name="crop_grid_golden">Grid: Golden Ratio (Phi)</string>
+    <string name="crop_grid_diagonals">Grid: Diagonals &amp; Center</string>
+    <string name="crop_grid_off">Grid: Off</string>
+    <string name="crop_success_exact">Cropped to %1$s (%2$s) · %3$s</string>
+    <string name="crop_already_cropped">Already cropped with these exact settings (%1$s · %2$s)</string>
+    <string name="crop_alpha_notice">Transparent shape uses PNG, WEBP, or AVIF</string>
+    <string name="crop_decode_error">Could not load this image file</string>
+    <string name="crop_loading_stage">Loading…</string>
+
+    <!--     ROTATE PRO STUDIO STRINGS     -->
+    <string name="rotate_edges_label">Corners</string>
+    <string name="rotate_edge_autocrop">Auto-Crop</string>
+    <string name="rotate_edge_clear">Clear</string>
+    <string name="rotate_edge_white">White</string>
+    <string name="rotate_edge_black">Black</string>
+    <string name="rotate_grid_thirds">Grid: 3×3 Thirds</string>
+    <string name="rotate_grid_fine">Grid: 6×6 Horizon Level</string>
+    <string name="rotate_grid_crosshair">Grid: Center Crosshair</string>
+    <string name="rotate_grid_off">Grid: Off</string>
+    <string name="rotate_compare_hint">Hold to compare original</string>
+    <string name="rotate_comparing_original">Comparing Original (0°)</string>
+    <string name="rotate_alpha_notice">Transparent corners require PNG, WEBP, or AVIF</string>
+    <string name="rotate_no_change_hint">Rotate or flip the image first, or choose another format</string>
+    <string name="rotate_already_saved">Already saved with these exact settings (%1$s · %2$s)</string>
+    <string name="rotate_success_exact">Saved %1$s · %2$s (%3$s) · %4$s</string>
+
+    <!--     ASPECT RATIO PRO STUDIO STRINGS     -->
+    <string name="aspect_swap_orientation">Swap W↔H</string>
+    <string name="aspect_3_4">3:4</string>
+    <string name="aspect_tile_34_sub">Portrait</string>
+    <string name="aspect_5_4">5:4</string>
+    <string name="aspect_tile_54_sub">Print</string>
+    <string name="aspect_21_9">21:9</string>
+    <string name="aspect_tile_219_sub">Cinema</string>
+    <string name="aspect_3_1">3:1</string>
+    <string name="aspect_tile_31_sub">Header</string>
+    <string name="fill_auto">Auto</string>
+    <string name="fill_clear">Clear</string>
+    <string name="aspect_margin_label">Studio Frame Margin</string>
+    <string name="aspect_corners_label">Photo Rounded Corners</string>
+    <string name="aspect_crop_focus_label">Crop Focus Alignment</string>
+    <string name="aspect_focus_start">Top / Left</string>
+    <string name="aspect_focus_center">Center</string>
+    <string name="aspect_focus_end">Bottom / Right</string>
+    <string name="aspect_alpha_notice">Transparent fill requires PNG, WEBP, or AVIF</string>
+    <string name="aspect_already_saved">Already saved with these exact settings (%1$s · %2$s)</string>
+    <string name="aspect_success_exact">Saved %1$s · %2$s (%3$s) · %4$s</string>
+
+    <!--     BATCH PRO STUDIO STRINGS     -->
+    <string name="batch_aspect">Aspect</string>
+    <string name="btn_aspect_all">Frame All</string>
+    <string name="batch_resize_mode_exact">Exact W×H</string>
+    <string name="batch_prefix_hint">Optional filename prefix (e.g. insta)</string>
+    <string name="batch_export_zip">ZIP</string>
+    <string name="batch_zip_creating">Creating ZIP archive…</string>
+    <string name="batch_zip_saved">ZIP saved to Documents/Image Master</string>
+    <string name="batch_zip_failed">Could not create ZIP archive</string>
+    <string name="batch_retry_failed">Retry %d Failed</string>
+    <string name="batch_already_processed">Already processed with these exact settings</string>
+    <string name="batch_aspect_fill_label">Background / Framing Style</string>
+    <string name="batch_invalid_exact_dims">Enter valid Width and Height (16–4096 px)</string>
+    <string name="batch_exact_width">Width (px)</string>
+    <string name="batch_exact_height">Height (px)</string>
+
+    <!--     EXIT DIALOG STRINGS     -->
+    <string name="exit_dialog_title">Leaving Image Master?</string>
+    <string name="exit_dialog_subtitle">All your edits are saved offline in Image Master. Are you sure you want to exit?</string>
+    <string name="exit_dialog_stay">Stay in App</string>
+    <string name="exit_dialog_exit">Exit</string>
+    <string name="exit_dialog_rate">Rate App</string>
+    <string name="exit_dialog_share">Share App</string>
+    <string name="exit_dialog_stats_both">%1$d files edited · %2$s saved</string>
+    <string name="exit_dialog_stats_saved">%s storage saved so far</string>
+    <string name="exit_dialog_stats_files">%d files processed in studio</string>
+
+    <!--     DRAWER & SETTINGS COMMUNITY STRINGS     -->
+    <string name="drawer_dark_on">Dark theme active</string>
+    <string name="drawer_dark_off">Light theme active</string>
+    <string name="settings_share_sub">Recommend Image Master to friends</string>
+    <string name="settings_rate_sub">Support us with a 5-star review</string>
+    <string name="setting_clear_recent">Clear Recent History</string>
+    <string name="setting_clear_recent_confirm">Remove all items from your Recent Files history? Your saved images in Gallery will not be deleted.</string>
+    <string name="setting_recent_cleared">Recent history cleared</string>
+    <string name="setting_recent_empty">No items in history</string>
+    <string name="setting_recent_items">%d items in history</string>
+    <string name="setting_reset_default_folder">Reset to Default Folder</string>
+
+    <!--     ABOUT STUDIO STRINGS     -->
+    <string name="about_header_label">ABOUT STUDIO</string>
+    <string name="about_subtitle">App info, studio engine &amp; usage stats</string>
+    <string name="about_tagline">All-in-One Offline Image Studio</string>
+    <string name="about_version_short">v%s</string>
+    <string name="about_version_build">v%1$s · Build %2$d</string>
+    <string name="about_version_copied">App &amp; device info copied to clipboard</string>
+    <string name="about_stats_spotlight_label">TOTAL SPACE SAVED</string>
+    <string name="about_stats_summary_fmt">Across %d files processed locally</string>
+    <string name="about_stats_summary_empty">Start editing to track your local space savings</string>
+    <string name="about_section_stats">STUDIO TELEMETRY</string>
+    <string name="about_section_engine">STUDIO ENGINE &amp; SPECS</string>
+    <string name="about_section_tools">STUDIO TOOLS</string>
+    <string name="about_build_label">Build &amp; Package</string>
+    <string name="about_copy_diagnostics_hint">Tap to copy diagnostics</string>
+    <string name="about_stat_resized">Resized</string>
+    <string name="about_pillar_offline_title">100% Offline</string>
+    <string name="about_pillar_offline_sub">Zero cloud</string>
+    <string name="about_pillar_formats_title">13+ Formats</string>
+    <string name="about_pillar_formats_sub">Photo &amp; PDF</string>
+    <string name="about_pillar_privacy_title">Zero Tracking</string>
+    <string name="about_pillar_privacy_sub">Private &amp; safe</string>
+    <string name="about_formats_label">Supported Formats</string>
+    <string name="about_formats_list">JPG · PNG · WEBP · AVIF · HEIC · PSD · SVG · ICO · TGA · TIFF · GIF · BMP · PDF · ZIP</string>
+    <string name="about_device_engine_label">Device Engine</string>
+    <string name="about_device_engine_fmt">Android %1$s (API %2$d) · %3$s</string>
+    <string name="about_engine_avif_heic">HEIC &amp; AVIF Ready</string>
+    <string name="about_engine_heic">HEIC &amp; WebP Ready</string>
+    <string name="about_tools_hint">Tap to open</string>
+    <string name="about_tool_compress_sub">Target KB, quality slider &amp; live split compare</string>
+    <string name="about_tool_convert_sub">13+ formats, PSD/SVG/HEIC decode &amp; PDF merge</string>
+    <string name="about_tool_resize_sub">Percent, presets, exact px &amp; portal Max KB</string>
+    <string name="about_tool_crop_sub">Freeform, Round squircle &amp; Pro Grid overlays</string>
+    <string name="about_tool_rotate_sub">Auto-crop straighten, 0.5° precision &amp; flip</string>
+    <string name="about_tool_aspect_sub">12 presets, auto/blur fills &amp; studio frames</string>
+    <string name="about_tool_batch_sub">Multi-file compress, convert, resize &amp; ZIP</string>
+    <string name="about_privacy_sub">100% local processing · read full policy</string>
+    <string name="about_footer_fmt">Image Master v%1$s · Crafted for fast, private editing</string>
+
+    <!--     ADS & PRIVACY CONSENT STRINGS     -->
+    <string name="ad_badge_label">Ad</string>
+    <string name="ad_placeholder">Advertisement</string>
+    <string name="privacy_banner_title">Your Photos Stay 100% On Your Device</string>
+    <string name="privacy_banner_desc">All compression, conversion, resizing, and editing run offline on your phone — zero image uploads.</string>
+    <string name="privacy_last_updated">Last updated: 2026</string>
+    <string name="privacy_accept_continue">Accept &amp; Continue</string>
+    <string name="privacy_decline">Decline &amp; Exit</string>
+
+    <!--     IN-APP UPDATE STRINGS     -->
+    <string name="update_available_title">Update Available</string>
+    <string name="update_available_message">A new version of Image Master is available on Google Play. Would you like to install it now?</string>
+    <string name="update_install_now">Install</string>
+    <string name="update_later">Later</string>
+    <string name="update_downloaded_ready">Update downloaded and ready to install.</string>
+    <string name="update_restart">Restart</string>
+
+    <!--     PERMISSIONS SCREEN STRINGS     -->
+    <string name="perm_title">Allow Photo Access</string>
+    <string name="perm_rationale_msg">Image Master needs access to your photos so you can compress, convert, resize, and save edited images locally.</string>
+    <string name="perm_denied_title">Permission Required</string>
+    <string name="perm_denied_msg">Photo permission was denied. Open Settings to allow access so you can edit images seamlessly.</string>
+    <string name="perm_grant">Allow Access</string>
+    <string name="perm_open_settings">Open Settings</string>
+    <string name="perm_not_now">Not Now</string>
+    <string name="perm_feat_photos_title">Access Your Photos</string>
+    <string name="perm_feat_photos_sub">Pick any JPG, PNG, WEBP, HEIC, AVIF, PSD, SVG or PDF to edit</string>
+    <string name="perm_feat_offline_title">100% On-Device Editing</string>
+    <string name="perm_feat_offline_sub">Everything runs locally — your images never leave your phone</string>
+    <string name="perm_feat_notify_title">Completion &amp; Batch Alerts</string>
+    <string name="perm_feat_notify_sub">Optional progress notifications for multi-image batch jobs</string>
+    <string name="resizer_drag_to_adjust">Drag image to adjust visible area</string>
+    <string name="studio_highlights_label">Studio Highlights</string>
+    <string name="home_batch_section_title">Batch Studio</string>
+    <string name="setting_ad_privacy">Ad Privacy &amp; Consent</string>
+    <string name="setting_ad_privacy_hint">Manage your personalized ad consent choices</string>
+    <string name="manage">Manage</string>
+
+    <!--     DAILY NOTIFICATIONS     -->
+    <string name="notif_channel_name">Daily Tips &amp; Updates</string>
+    <string name="notif_channel_desc">Daily reminders to keep your photos compressed, resized, and optimized</string>
+    <string name="notif_daily_title_1">Free Up Photo Storage</string>
+    <string name="notif_daily_msg_1">Compress large camera photos by up to 80% without losing crisp quality.</string>
+    <string name="notif_daily_title_2">Convert Images in Seconds</string>
+    <string name="notif_daily_msg_2">Turn heavy PNG, HEIC, or PSD files into lightweight JPG or WEBP offline.</string>
+    <string name="notif_daily_title_3">Resize for Social Media</string>
+    <string name="notif_daily_msg_3">Pick exact pixel sizes or 1-tap presets for Instagram, YouTube, and Passport.</string>
+    <string name="notif_daily_title_4">Batch Process Multiple Photos</string>
+    <string name="notif_daily_msg_4">Compress, convert, or resize dozens of photos together in a single tap.</string>
+    <string name="notif_daily_title_5">100% Private &amp; On-Device</string>
+    <string name="notif_daily_msg_5">Every edit runs locally on your phone — your photos never leave your device.</string>
+    <string name="notif_daily_title_6">Crop &amp; Frame Like a Pro</string>
+    <string name="notif_daily_msg_6">Straighten horizons, flip, or lock 16:9, 4:5, and 1:1 aspect ratios easily.</string>
+    <string name="notif_daily_title_7">Turn Photos into PDF</string>
+    <string name="notif_daily_msg_7">Export crisp single or multi-image PDF documents right from Image Converter.</string>
+    <string name="notif_daily_title_8">Keep Your Gallery Light</string>
+    <string name="notif_daily_msg_8">Shrink oversized downloads and screenshots to save valuable phone space today.</string>
+    <string name="notif_daily_title_9">Try Next-Gen AVIF &amp; WEBP</string>
+    <string name="notif_daily_msg_9">Modern formats keep sharp details at a fraction of standard file sizes.</string>
+    <string name="notif_daily_title_10">Quick Rotate &amp; Straighten</string>
+    <string name="notif_daily_msg_10">Fix tilted shots or rotate albums cleanly with lossless studio precision.</string>
+    <string name="saved_files_subtitle">Exported files in device storage</string>
+    <string name="saved_files_summary">%1$s total across %2$d saved files</string>
+    <string name="saved_files_empty_title">No Saved Files Yet</string>
+    <string name="saved_files_empty_sub">Exported images and PDFs from Image Master will appear here.</string>
 </resources>

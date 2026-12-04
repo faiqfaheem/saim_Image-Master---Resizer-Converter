@@ -35,6 +35,12 @@ class SplashFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        // If launched directly via external "Share to Image Master", skip Splash delay straight to Home
+        val mainActivity = activity as? com.image.resizer.pixconverter.pixcompressor.app.activities.MainActivity
+        if (mainActivity?.hasPendingSharedIntent() == true) {
+            if (isAdded) runCatching { findNavController().navigate(R.id.action_splash_to_home) }
+            return
+        }
         setupUI()
         startEntranceAnimation()
         observeNavigation()
@@ -110,7 +116,7 @@ class SplashFragment : Fragment() {
             start()
         }
         binding.root.postDelayed({
-            if (isAdded) findNavController().navigate(actionId)
+            if (isAdded && _binding != null) runCatching { findNavController().navigate(actionId) }
         }, 220)
     }
 

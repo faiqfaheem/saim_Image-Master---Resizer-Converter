@@ -4,6 +4,11 @@ plugins {
     alias(libs.plugins.kotlin.parcelize)
 }
 
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+    apply(plugin = "com.google.firebase.crashlytics")
+}
+
 android {
     namespace = "com.image.resizer.pixconverter.pixcompressor.app"
     compileSdk = 37
@@ -11,17 +16,25 @@ android {
     defaultConfig {
         applicationId = "com.image.resizer.pixconverter.pixcompressor.app"
         minSdk = 28
-        targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        targetSdk = 37
+        versionCode = 2
+        versionName = "1.0.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        ndk {
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+        }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
-            isShrinkResources = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
     }
 
@@ -53,11 +66,19 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach 
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 }
+base {
+    archivesName.set("Image Converter Resizer - ${android.defaultConfig.versionName}-${android.defaultConfig.versionCode}")
+}
+configurations.configureEach {
+    exclude(group = "com.google.android.gms", module = "play-services-ads")
+    exclude(group = "com.google.android.gms", module = "play-services-ads-lite")
+}
 dependencies {
     // AndroidX Core
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.heifwriter)
+    implementation(libs.avif.coder)
     implementation(libs.material)
 
     // Activity & Fragment KTX
@@ -88,8 +109,8 @@ dependencies {
     // Image Loading
     implementation(libs.coil)
     implementation(libs.coil.gif)
-    implementation(libs.navigation.fragment.ktx)
-    implementation(libs.navigation.ui.ktx)
+    implementation(libs.coil.svg)
+    implementation("com.caverock:androidsvg-aar:1.4")
 
     // Database
     implementation(libs.paperdb)
@@ -107,4 +128,21 @@ dependencies {
     // ExifInterface & DocumentFile
     implementation(libs.androidx.exifinterface)
     implementation(libs.androidx.documentfile)
+
+    // Lifecycle Process (App Open Ads foreground observer)
+    implementation(libs.androidx.lifecycle.process)
+
+    // Firebase (Analytics, Crashlytics, Messaging, Remote Config)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.analytics)
+    implementation(libs.firebase.crashlytics)
+    implementation(libs.firebase.messaging)
+    implementation(libs.firebase.config)
+
+    // Google Next-Gen Mobile Ads SDK & UMP Consent
+    implementation(libs.ads.mobile.sdk)
+    implementation(libs.ump)
+
+    // Google Play In-App Updates
+    implementation(libs.play.app.update.ktx)
 }

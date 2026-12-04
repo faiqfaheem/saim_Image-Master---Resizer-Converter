@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardGridRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/_4sdp"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardBackgroundColor="?attr/colorCardBackground"
+    app:cardCornerRadius="@dimen/_14sdp"
+    app:cardElevation="0dp"
+    app:strokeColor="?attr/colorStroke"
+    app:strokeWidth="@dimen/_1sdp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/_116sdp"
+            android:background="?attr/colorSurfaceVariant">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivGridThumb"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                tools:src="@drawable/ic_image_placeholder" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvGridPdfBadge"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#1CF43F5E"
+                android:gravity="center"
+                android:text="PDF"
+                android:textColor="#F43F5E"
+                android:textSize="@dimen/_15ssp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <!-- Operation badge top-left -->
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvGridOp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|start"
+                android:layout_margin="@dimen/_6sdp"
+                android:background="@drawable/bg_glass_pill_dark"
+                android:paddingHorizontal="@dimen/_6sdp"
+                android:paddingVertical="@dimen/_2sdp"
+                android:textColor="#FFFFFF"
+                android:textSize="@dimen/_8ssp"
+                android:textStyle="bold"
+                tools:text="Compressed" />
+
+            <!-- Saved pill bottom-right -->
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvGridSaved"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:layout_margin="@dimen/_6sdp"
+                android:background="@drawable/bg_success_badge"
+                android:paddingHorizontal="@dimen/_5sdp"
+                android:paddingVertical="@dimen/_2sdp"
+                android:textColor="@color/status_green"
+                android:textSize="@dimen/_8ssp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                tools:text="-64%"
+                tools:visibility="visible" />
+
+            <!-- Multi-select checkmark top-right -->
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivGridSelected"
+                android:layout_width="@dimen/_22sdp"
+                android:layout_height="@dimen/_22sdp"
+                android:layout_gravity="top|end"
+                android:layout_margin="@dimen/_6sdp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_check_circle"
+                android:visibility="gone"
+                app:tint="@color/brand_primary_500" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/_8sdp">
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvGridName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="middle"
+                android:maxLines="1"
+                android:textColor="?attr/colorTextPrimary"
+                android:textSize="@dimen/_10ssp"
+                android:textStyle="bold"
+                tools:text="photo_compressed.jpg" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvGridInfo"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:maxLines="1"
+                    android:textColor="?attr/colorTextSecondary"
+                    android:textSize="@dimen/_9ssp"
+                    tools:text="840 KB · 2m" />
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/btnGridShare"
+                    android:layout_width="@dimen/_22sdp"
+                    android:layout_height="@dimen/_22sdp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="@string/share"
+                    android:focusable="true"
+                    android:padding="@dimen/_3sdp"
+                    android:src="@drawable/ic_share"
+                    app:tint="?attr/colorTextSecondary" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

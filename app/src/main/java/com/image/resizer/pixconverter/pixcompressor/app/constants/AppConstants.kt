@@ -57,8 +57,10 @@ object AppConstants {
     const val BUNDLE_IMAGE_URIS = "bundle_image_uris"
     const val BUNDLE_OPERATION = "bundle_operation"
 
-    // ─── Default Output Folder Name ───────────────────────────────────────────
+    // ─── Default Output Folder & Naming ───────────────────────────────────────
     const val DEFAULT_OUTPUT_FOLDER = "Image Master"
+    const val DEFAULT_FILENAME_PREFIX = "IMG_MASTER"
+    const val DEFAULT_OUTPUT_FORMAT = "JPG"
 
     // ─── File MIME Types ──────────────────────────────────────────────────────
     const val MIME_IMAGE = "image/*"
@@ -67,6 +69,12 @@ object AppConstants {
     const val MIME_IMAGE_WEBP = "image/webp"
     const val MIME_IMAGE_BMP = "image/bmp"
     const val MIME_IMAGE_HEIC = "image/heic"
+    const val MIME_IMAGE_AVIF = "image/avif"
+    const val MIME_IMAGE_GIF = "image/gif"
+    const val MIME_IMAGE_ICO = "image/x-icon"
+    const val MIME_IMAGE_PSD = "image/vnd.adobe.photoshop"
+    const val MIME_IMAGE_TGA = "image/x-tga"
+    const val MIME_IMAGE_SVG = "image/svg+xml"
     const val MIME_PDF = "application/pdf"
 
     // ─── FileProvider Authority ───────────────────────────────────────────────
@@ -84,26 +92,44 @@ object AppConstants {
     const val FORMAT_JPG = "JPG"
     const val FORMAT_PNG = "PNG"
     const val FORMAT_WEBP = "WEBP"
+    const val FORMAT_AVIF = "AVIF"
+    const val FORMAT_GIF = "GIF"
+    const val FORMAT_ICO = "ICO"
+    const val FORMAT_PSD = "PSD"
+    const val FORMAT_TGA = "TGA"
+    const val FORMAT_SVG = "SVG"
     const val FORMAT_BMP = "BMP"
     const val FORMAT_TIFF = "TIFF"
     const val FORMAT_HEIC = "HEIC"
     const val FORMAT_PDF = "PDF"
 
     fun formatToExtension(format: String): String = when (format.uppercase()) {
-        FORMAT_JPG -> "jpg"
+        FORMAT_JPG, "JPEG" -> "jpg"
         FORMAT_PNG -> "png"
         FORMAT_WEBP -> "webp"
+        FORMAT_AVIF -> "avif"
+        FORMAT_GIF -> "gif"
+        FORMAT_ICO -> "ico"
+        FORMAT_PSD -> "psd"
+        FORMAT_TGA -> "tga"
+        FORMAT_SVG -> "svg"
         FORMAT_BMP -> "bmp"
         FORMAT_TIFF -> "tiff"
-        FORMAT_HEIC -> "hiec"
+        FORMAT_HEIC -> "heic"
         FORMAT_PDF -> "pdf"
         else -> "jpg"
     }
 
     fun formatToMimeType(format: String): String = when (format.uppercase()) {
-        FORMAT_JPG -> "image/jpeg"
+        FORMAT_JPG, "JPEG" -> "image/jpeg"
         FORMAT_PNG -> "image/png"
         FORMAT_WEBP -> "image/webp"
+        FORMAT_AVIF -> "image/avif"
+        FORMAT_GIF -> "image/gif"
+        FORMAT_ICO -> "image/x-icon"
+        FORMAT_PSD -> "image/vnd.adobe.photoshop"
+        FORMAT_TGA -> "image/x-tga"
+        FORMAT_SVG -> "image/svg+xml"
         FORMAT_BMP -> "image/bmp"
         FORMAT_TIFF -> "image/tiff"
         FORMAT_HEIC -> "image/heic"

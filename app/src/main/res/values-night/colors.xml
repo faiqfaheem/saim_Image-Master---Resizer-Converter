@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Per-Tool Accent & Container Colors (Dark Mode tuned for luminous legibility) -->
+    <color name="tool_compress_accent">#60A5FA</color>
+    <color name="tool_compress_bg">#152B57</color>
+
+    <color name="tool_convert_accent">#A78BFA</color>
+    <color name="tool_convert_bg">#281B50</color>
+
+    <color name="tool_resize_accent">#34D399</color>
+    <color name="tool_resize_bg">#10352B</color>
+
+    <color name="tool_crop_accent">#FBBF24</color>
+    <color name="tool_crop_bg">#3A290E</color>
+
+    <color name="tool_rotate_accent">#22D3EE</color>
+    <color name="tool_rotate_bg">#0D3140</color>
+
+    <color name="tool_aspect_accent">#FB7185</color>
+    <color name="tool_aspect_bg">#3F1625</color>
+
+    <!-- Adaptive selector/tint colors for Dark Mode -->
+    <color name="nav_item_selected">#60A5FA</color>
+    <color name="nav_item_unselected">#7C8EAE</color>
+    <color name="chip_checked_bg">#1B3366</color>
+    <color name="chip_checked_stroke">#60A5FA</color>
+    <color name="chip_unchecked_stroke">#263759</color>
+    <color name="chip_checked_text">#93C5FD</color>
+    <color name="chip_unchecked_text">#99AAC8</color>
+    <color name="switch_checked_track">#3B82F6</color>
+    <color name="switch_unchecked_track">#2A3A5C</color>
+    <color name="switch_disabled_track">#1C2742</color>
+    <color name="switch_unchecked_thumb">#99AAC8</color>
+</resources>

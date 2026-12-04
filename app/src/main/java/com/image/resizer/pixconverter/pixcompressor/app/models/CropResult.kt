@@ -11,7 +11,8 @@ data class CropResult(
     val croppedSize: Long = 0L,
     val croppedWidth: Int = 0,
     val croppedHeight: Int = 0,
-    val fileName: String = ""
+    val fileName: String = "",
+    val format: String = ""
 ) : Parcelable {
 
     val dimensionsLabel: String

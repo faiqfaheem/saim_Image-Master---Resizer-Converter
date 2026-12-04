@@ -1,6 +1,7 @@
 package com.image.resizer.pixconverter.pixcompressor.app.fragments
 
 import android.animation.ValueAnimator
+import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.util.TypedValue
@@ -9,8 +10,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.LinearLayout
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
@@ -18,8 +19,13 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.viewpager2.widget.ViewPager2
 import com.image.resizer.pixconverter.pixcompressor.app.R
+import com.image.resizer.pixconverter.pixcompressor.app.activities.PermissionsActivity
 import com.image.resizer.pixconverter.pixcompressor.app.adapters.OnboardingPagerAdapter
+import com.image.resizer.pixconverter.pixcompressor.app.ads.PreferencesKeys
 import com.image.resizer.pixconverter.pixcompressor.app.databinding.FragmentOnboardingBinding
+import com.image.resizer.pixconverter.pixcompressor.app.utils.BannerAdController
+import com.image.resizer.pixconverter.pixcompressor.app.utils.PermissionUtils
+import com.image.resizer.pixconverter.pixcompressor.app.utils.ToolAds
 import com.image.resizer.pixconverter.pixcompressor.app.viewmodel.OnboardingViewModel
 import kotlinx.coroutines.launch
 
@@ -28,6 +34,7 @@ class OnboardingFragment : BaseFragment() {
     private var _binding: FragmentOnboardingBinding? = null
     private val binding get() = _binding!!
     private val viewModel: OnboardingViewModel by viewModels()
+    private var banner: BannerAdController? = null
 
     private val themeColors = listOf(
         R.color.brand_primary_500,
@@ -57,6 +64,15 @@ class OnboardingFragment : BaseFragment() {
         setupButtons()
         observeViewModel()
         updateUiForPage(0)
+        ToolAds.preload(PreferencesKeys.OnBoardingInterstitial)
+        (activity as? AppCompatActivity)?.let { hostActivity ->
+            banner = BannerAdController(
+                activity = hostActivity,
+                banner = binding.layoutBannerAd,
+                remoteKey = PreferencesKeys.OnBoardingBanner,
+                applyDefaultVerticalPadding = true
+            ).also { it.load() }
+        }
     }
     private fun applyWindowInsets() {
         binding.root.applyStatusBarInsets()
@@ -134,7 +150,13 @@ class OnboardingFragment : BaseFragment() {
 
     private fun setupButtons() {
         binding.btnSkip.setOnClickListener {
-            viewModel.skipOnboarding()
+            ToolAds.showThen(
+                activity = requireActivity(),
+                remoteKey = PreferencesKeys.OnBoardingInterstitial,
+                immediate = true
+            ) {
+                viewModel.skipOnboarding()
+            }
         }
 
         binding.btnAction.setOnClickListener {
@@ -142,7 +164,13 @@ class OnboardingFragment : BaseFragment() {
             if (current < viewModel.totalPages - 1) {
                 binding.viewPager.setCurrentItem(current + 1, true)
             } else {
-                viewModel.completeOnboarding()
+                ToolAds.showThen(
+                    activity = requireActivity(),
+                    remoteKey = PreferencesKeys.OnBoardingInterstitial,
+                    immediate = true
+                ) {
+                    viewModel.completeOnboarding()
+                }
             }
         }
     }
@@ -175,7 +203,16 @@ class OnboardingFragment : BaseFragment() {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.onboardingCompleted.collect { completed ->
                     if (completed) {
-                        findNavController().navigate(R.id.action_onboarding_to_home)
+                        if (!PermissionUtils.hasAllRequiredPermissions(requireContext())) {
+                            startActivity(
+                                Intent(requireContext(), PermissionsActivity::class.java).apply {
+                                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                                }
+                            )
+                            requireActivity().finish()
+                        } else {
+                            findNavController().navigate(R.id.action_onboarding_to_home)
+                        }
                     }
                 }
             }
@@ -183,6 +220,8 @@ class OnboardingFragment : BaseFragment() {
     }
 
     override fun onDestroyView() {
+        banner?.hide()
+        banner = null
         super.onDestroyView()
         _binding = null
     }

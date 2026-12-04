@@ -1,91 +1,98 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardQueueItem"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?attr/selectableItemBackground"
+    android:layout_marginBottom="@dimen/_6sdp"
     android:clickable="true"
     android:focusable="true"
-    android:paddingVertical="@dimen/_8sdp">
+    app:cardBackgroundColor="?attr/colorSurfaceVariant"
+    app:cardCornerRadius="@dimen/_12sdp"
+    app:cardElevation="0dp"
+    app:strokeColor="?attr/colorStroke"
+    app:strokeWidth="1dp">
 
-    <!-- Thumbnail -->
-    <androidx.appcompat.widget.AppCompatImageView
-        android:id="@+id/ivThumbnail"
-        android:layout_width="@dimen/_44sdp"
-        android:layout_height="@dimen/_44sdp"
-        android:background="@drawable/bg_tool_icon_circle"
-        android:contentDescription="@null"
-        android:scaleType="centerCrop"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:src="@drawable/ic_image_placeholder" />
-
-    <!-- File name -->
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tvQueueFileName"
-        android:layout_width="0dp"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_10sdp"
-        android:layout_marginEnd="@dimen/_8sdp"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:textColor="?attr/colorTextPrimary"
-        android:textSize="@dimen/_12ssp"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toStartOf="@id/tvQueueStatus"
-        app:layout_constraintStart_toEndOf="@id/ivThumbnail"
-        app:layout_constraintTop_toTopOf="@id/ivThumbnail"
-        tools:text="arch_01.jpg" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/_8sdp">
 
-    <!-- File size -->
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tvQueueSize"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_10sdp"
-        android:layout_marginTop="@dimen/_3sdp"
-        android:textColor="?attr/colorTextSecondary"
-        android:textSize="@dimen/_10ssp"
-        app:layout_constraintEnd_toStartOf="@id/tvQueueStatus"
-        app:layout_constraintStart_toEndOf="@id/ivThumbnail"
-        app:layout_constraintTop_toBottomOf="@id/tvQueueFileName"
-        tools:text="4.2 MB" />
+        <!-- Rounded Thumbnail -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="@dimen/_42sdp"
+            android:layout_height="@dimen/_42sdp"
+            app:cardCornerRadius="@dimen/_9sdp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
 
-    <!-- Status badge (Ready / Current / Error) -->
-    <androidx.appcompat.widget.AppCompatTextView
-        android:id="@+id/tvQueueStatus"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="@dimen/_4sdp"
-        android:background="@drawable/bg_badge"
-        android:paddingStart="@dimen/_6sdp"
-        android:paddingTop="@dimen/_2sdp"
-        android:paddingEnd="@dimen/_6sdp"
-        android:paddingBottom="@dimen/_2sdp"
-        android:textColor="@color/primary_blue"
-        android:textSize="@dimen/_9ssp"
-        android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/ivRemove"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:text="Ready" />
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivThumbnail"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                tools:src="@drawable/ic_image_placeholder" />
+        </com.google.android.material.card.MaterialCardView>
 
-    <!-- Remove button -->
-    <androidx.appcompat.widget.AppCompatImageView
-        android:id="@+id/ivRemove"
-        android:layout_width="@dimen/_28sdp"
-        android:layout_height="@dimen/_28sdp"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:clickable="true"
-        android:contentDescription="@null"
-        android:focusable="true"
-        android:padding="@dimen/_4sdp"
-        android:src="@drawable/ic_close"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:tint="?attr/colorTextSecondary" />
+        <!-- File info -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_marginEnd="@dimen/_8sdp"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvQueueFileName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="middle"
+                android:maxLines="1"
+                android:textColor="?attr/colorTextPrimary"
+                android:textSize="@dimen/_11ssp"
+                android:textStyle="bold"
+                tools:text="arch_01.jpg" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvQueueSize"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:textColor="?attr/colorTextSecondary"
+                android:textSize="@dimen/_9ssp"
+                tools:text="4.2 MB · JPG" />
+        </LinearLayout>
+
+        <!-- Status pill -->
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/tvQueueStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/_6sdp"
+            android:background="@drawable/bg_badge"
+            android:paddingHorizontal="@dimen/_8sdp"
+            android:paddingVertical="@dimen/_3sdp"
+            android:textColor="@color/brand_primary_500"
+            android:textSize="@dimen/_8ssp"
+            android:textStyle="bold"
+            tools:text="Ready" />
+
+        <!-- Remove icon -->
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivRemove"
+            android:layout_width="@dimen/_26sdp"
+            android:layout_height="@dimen/_26sdp"
+            android:background="@drawable/bg_header_icon_btn"
+            android:clickable="true"
+            android:contentDescription="@null"
+            android:focusable="true"
+            android:padding="@dimen/_6sdp"
+            android:src="@drawable/ic_close"
+            app:tint="?attr/colorTextSecondary" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -21,6 +21,8 @@ object PaperKeys {
     const val NOTIFICATIONS_ENABLED = "key_notifications_enabled"
     const val SAVE_LOCATION         = "key_save_location"
     const val SAVE_LOCATION_URI     = "key_save_location_uri"
+    const val DEFAULT_FORMAT        = "key_default_format"
+    const val FILENAME_PREFIX       = "key_filename_prefix"
 
     // ─── Onboarding & Privacy ─────────────────────────────────────────────────
     const val PRIVACY_ACCEPTED      = "key_privacy_accepted"

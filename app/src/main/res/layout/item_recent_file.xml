@@ -3,6 +3,7 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardRoot"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="@dimen/_8sdp"
@@ -10,7 +11,7 @@
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
     app:cardBackgroundColor="?attr/colorCardBackground"
-    app:cardCornerRadius="@dimen/_12sdp"
+    app:cardCornerRadius="@dimen/_14sdp"
     app:cardElevation="0dp"
     app:strokeColor="?attr/colorStroke"
     app:strokeWidth="@dimen/_1sdp">
@@ -27,19 +28,49 @@
 
         <!-- Thumbnail -->
         <com.google.android.material.card.MaterialCardView
-            android:layout_width="@dimen/_48sdp"
-            android:layout_height="@dimen/_48sdp"
-            app:cardCornerRadius="@dimen/_8sdp"
+            android:layout_width="@dimen/_50sdp"
+            android:layout_height="@dimen/_50sdp"
+            app:cardBackgroundColor="?attr/colorSurfaceVariant"
+            app:cardCornerRadius="@dimen/_10sdp"
             app:cardElevation="0dp">
 
-            <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/ivThumb"
+            <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="@null"
-                android:scaleType="centerCrop"
-                tools:src="@drawable/ic_image_placeholder" />
+                android:layout_height="match_parent">
 
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/ivThumb"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null"
+                    android:scaleType="centerCrop"
+                    tools:src="@drawable/ic_image_placeholder" />
+
+                <!-- PDF tag for PDF outputs -->
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvPdfBadge"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#1CF43F5E"
+                    android:gravity="center"
+                    android:text="PDF"
+                    android:textColor="#F43F5E"
+                    android:textSize="@dimen/_11ssp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <!-- Multi-select checkmark badge -->
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/ivSelectedCheck"
+                    android:layout_width="@dimen/_20sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="@dimen/_3sdp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_check_circle"
+                    android:visibility="gone"
+                    app:tint="@color/brand_primary_500" />
+            </FrameLayout>
         </com.google.android.material.card.MaterialCardView>
 
         <!-- File info -->
@@ -57,7 +88,7 @@
                 android:ellipsize="middle"
                 android:maxLines="1"
                 android:textColor="?attr/colorTextPrimary"
-                android:textSize="@dimen/_12ssp"
+                android:textSize="@dimen/_11ssp"
                 android:textStyle="bold"
                 tools:text="photo_compressed.jpg" />
 
@@ -88,7 +119,7 @@
                     android:paddingEnd="@dimen/_5sdp"
                     android:paddingBottom="@dimen/_2sdp"
                     android:textColor="@color/status_green"
-                    android:textSize="@dimen/_9ssp"
+                    android:textSize="@dimen/_8ssp"
                     android:textStyle="bold"
                     android:visibility="gone"
                     tools:text="-64%"
@@ -103,18 +134,18 @@
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
-                <!-- Operation type label -->
+                <!-- Color-coded Operation pill -->
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/tvOperationType"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_label_blue"
-                    android:paddingStart="@dimen/_5sdp"
+                    android:paddingStart="@dimen/_6sdp"
                     android:paddingTop="@dimen/_2sdp"
-                    android:paddingEnd="@dimen/_5sdp"
+                    android:paddingEnd="@dimen/_6sdp"
                     android:paddingBottom="@dimen/_2sdp"
                     android:textColor="?attr/colorTextPrimary"
-                    android:textSize="@dimen/_9ssp"
+                    android:textSize="@dimen/_8ssp"
                     android:textStyle="bold"
                     tools:text="Converted" />
 
@@ -133,6 +164,7 @@
 
         <!-- Action buttons -->
         <LinearLayout
+            android:id="@+id/layoutRowActions"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
@@ -144,7 +176,7 @@
                 android:layout_height="@dimen/_32sdp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
-                android:contentDescription="@null"
+                android:contentDescription="@string/share"
                 android:focusable="true"
                 android:padding="@dimen/_6sdp"
                 android:src="@drawable/ic_share"
@@ -157,7 +189,7 @@
                 android:layout_marginStart="@dimen/_2sdp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
-                android:contentDescription="@null"
+                android:contentDescription="@string/delete"
                 android:focusable="true"
                 android:padding="@dimen/_6sdp"
                 android:src="@drawable/ic_delete"

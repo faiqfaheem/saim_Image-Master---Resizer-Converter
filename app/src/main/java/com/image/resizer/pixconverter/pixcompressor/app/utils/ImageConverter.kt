@@ -4,7 +4,6 @@ import android.content.ContentValues
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.Paint
@@ -16,6 +15,7 @@ import android.provider.MediaStore
 import android.provider.OpenableColumns
 import android.util.Log
 import androidx.exifinterface.media.ExifInterface
+import com.image.resizer.pixconverter.pixcompressor.app.constants.AppConstants
 import com.image.resizer.pixconverter.pixcompressor.app.models.ConversionResult
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
@@ -28,13 +28,18 @@ object ImageConverter {
 
     private const val TAG = "ImageConverter"
 
-    val SUPPORTED_FORMATS = listOf("JPG", "JPEG", "PNG", "WEBP", "BMP", "TIFF", "HEIC", "PDF")
+    val SUPPORTED_FORMATS = listOf(
+        "JPG", "JPEG", "PNG", "WEBP", "AVIF", "HEIC",
+        "GIF", "ICO", "PSD", "TGA", "SVG", "BMP", "TIFF", "PDF"
+    )
 
     suspend fun convert(
         context: Context,
         sourceUri: Uri,
         targetFormat: String,
         quality: Int = 90,
+        targetWidth: Int? = null,
+        targetHeight: Int? = null,
         onProgress: (Int) -> Unit = {}
     ): ConversionResult = withContext(Dispatchers.IO) {
 
@@ -53,15 +58,17 @@ object ImageConverter {
 
         onProgress(25)
 
-        val bitmap = decodeBitmapWithRotation(context, sourceUri)
+        val decoded = decodeBitmapWithRotation(context, sourceUri)
             ?: throw IllegalArgumentException("Could not decode image: $sourceUri")
+
+        val bitmap = scaleIfRequested(decoded, targetWidth, targetHeight)
 
         ensureActive()
         onProgress(50)
 
         val extension = resolveExtension(fmt)
         val mimeType = resolveMimeType(fmt)
-        val outputName = generateOutputName(originalName, "converted", extension)
+        val outputName = FileUtils.generateOutputFileName(originalName, "converted", extension)
 
         val tempFile = File(context.cacheDir, outputName)
         try {
@@ -77,11 +84,17 @@ object ImageConverter {
             } else {
                 tempFile.outputStream().use { out ->
                     when (fmt) {
+                        "AVIF" -> AvifWriter.write(bitmap, out, quality.coerceIn(1, 100))
+                        "GIF"  -> GifWriter.write(bitmap, out)
+                        "ICO"  -> IcoWriter.write(bitmap, out)
+                        "PSD"  -> PsdWriter.write(bitmap, out)
+                        "TGA"  -> TgaWriter.write(bitmap, out)
+                        "SVG"  -> SvgWriter.write(bitmap, out, quality.coerceIn(1, 100))
                         "BMP"  -> BmpWriter.write(bitmap, out)
                         "TIFF" -> TiffWriter.write(bitmap, out)
                         else   -> {
-                            val compressFormat = resolveCompressFormat(fmt)
                             val encodeQuality = if (fmt == "PNG") 100 else quality.coerceIn(1, 100)
+                            val compressFormat = resolveCompressFormat(fmt, encodeQuality)
                             val ok = bitmap.compress(compressFormat, encodeQuality, out)
                             out.flush()
                             if (!ok) throw IOException("Bitmap.compress failed for $fmt")
@@ -98,8 +111,7 @@ object ImageConverter {
         ensureActive()
         onProgress(80)
 
-        // Copy temp file → MediaStore
-        val outputUri = copyToMediaStore(context, tempFile, outputName, mimeType)
+        val outputUri = copyToMediaStore(context, tempFile, outputName, mimeType, fmt)
             ?: throw IllegalStateException("Could not save $outputName to storage")
 
         tempFile.delete()
@@ -135,7 +147,7 @@ object ImageConverter {
 
         onProgress(50)
 
-        val outputName = generateOutputName(originalName, "converted", "pdf")
+        val outputName = FileUtils.generateOutputFileName(originalName, "converted", "pdf")
         val tempFile = File(context.cacheDir, outputName)
 
         writeBitmapsToPdfFile(listOf(bitmap), tempFile)
@@ -143,7 +155,7 @@ object ImageConverter {
 
         onProgress(80)
 
-        val outputUri = copyToMediaStore(context, tempFile, outputName, "application/pdf")
+        val outputUri = copyToMediaStore(context, tempFile, outputName, "application/pdf", "PDF")
             ?: throw IllegalStateException("Could not save PDF to storage")
 
         tempFile.delete()
@@ -188,7 +200,7 @@ object ImageConverter {
         writeBitmapsToPdfFile(bitmaps, tempFile)
         bitmaps.forEach { it.recycle() }
 
-        val outputUri = copyToMediaStore(context, tempFile, name, "application/pdf")
+        val outputUri = copyToMediaStore(context, tempFile, name, "application/pdf", "PDF")
             ?: throw IllegalStateException("Could not save merged PDF")
 
         tempFile.delete()
@@ -226,16 +238,21 @@ object ImageConverter {
         pdfDocument.close()
     }
 
-    // ─── PDF pages → images ───────────────────────────────────────────────────
+    // ─── PDF pages → images (JPG / PNG / WEBP) ───────────────────────────────
 
     suspend fun convertPdfToImages(
         context: Context,
         pdfUri: Uri,
         quality: Int = 90,
+        targetFormat: String = "JPG",
         onProgress: (current: Int, total: Int) -> Unit = { _, _ -> }
     ): List<Uri> = withContext(Dispatchers.IO) {
         val outputUris = mutableListOf<Uri>()
-        val pdfName = getFileName(context, pdfUri).removeSuffix(".pdf")
+        val pdfName = getFileName(context, pdfUri).substringBeforeLast('.')
+        val fmt = targetFormat.trim().uppercase().takeIf { it in setOf("JPG", "PNG", "WEBP") } ?: "JPG"
+        val ext = resolveExtension(fmt)
+        val mime = resolveMimeType(fmt)
+        val compressFmt = resolveCompressFormat(fmt, quality)
 
         context.contentResolver.openFileDescriptor(pdfUri, "r")?.use { fd ->
             val renderer = android.graphics.pdf.PdfRenderer(fd)
@@ -246,9 +263,9 @@ object ImageConverter {
                 onProgress(i, pageCount)
 
                 val page = renderer.openPage(i)
-                val bitmap = Bitmap.createBitmap(
-                    page.width * 2, page.height * 2, Bitmap.Config.ARGB_8888
-                )
+                val renderW = (page.width * 2).coerceIn(1, 4096)
+                val renderH = (page.height * 2).coerceIn(1, 4096)
+                val bitmap = Bitmap.createBitmap(renderW, renderH, Bitmap.Config.ARGB_8888)
                 bitmap.eraseColor(Color.WHITE)
                 page.render(
                     bitmap, null, null,
@@ -256,15 +273,15 @@ object ImageConverter {
                 )
                 page.close()
 
-                val outputName = "${pdfName}_page_${i + 1}_${System.currentTimeMillis()}.jpg"
+                val outputName = FileUtils.generateOutputFileName(pdfName, "page_${i + 1}", ext)
                 val tempFile = File(context.cacheDir, outputName)
                 tempFile.outputStream().use { out ->
-                    bitmap.compress(Bitmap.CompressFormat.JPEG, quality.coerceIn(1, 100), out)
+                    bitmap.compress(compressFmt, if (fmt == "PNG") 100 else quality.coerceIn(1, 100), out)
                     out.flush()
                 }
                 bitmap.recycle()
 
-                val uri = copyToMediaStore(context, tempFile, outputName, "image/jpeg")
+                val uri = copyToMediaStore(context, tempFile, outputName, mime, fmt)
                 tempFile.delete()
                 if (uri != null) outputUris.add(uri)
             }
@@ -275,34 +292,61 @@ object ImageConverter {
         outputUris
     }
 
-    // ─── Copy temp file → MediaStore ─────────────────────────────────────────
+    // ─── Copy temp file → MediaStore (with safe Documents/Files fallback) ────
 
-    /**
-     * Writes [tempFile] into MediaStore and returns the URI.
-     * Using a temp file avoids all IS_PENDING and collection-mismatch issues.
-     */
     private fun copyToMediaStore(
         context: Context,
         tempFile: File,
         name: String,
-        mimeType: String
+        mimeType: String,
+        format: String = ""
+    ): Uri? {
+        val fmt = format.uppercase()
+        val nonGalleryFormat = fmt in setOf("PDF", "PSD", "TGA", "ICO", "SVG") ||
+            mimeType == "application/pdf"
+
+        if (!nonGalleryFormat) {
+            // Try standard Pictures/Image Master via Images collection first
+            insertIntoMediaStore(
+                context = context,
+                tempFile = tempFile,
+                name = name,
+                mimeType = mimeType,
+                useFilesCollection = false,
+                folder = Environment.DIRECTORY_PICTURES
+            )?.let { return it }
+        }
+
+        // Non-gallery / specialized formats (or fallback if Images collection rejects MIME like AVIF/TIFF)
+        return insertIntoMediaStore(
+            context = context,
+            tempFile = tempFile,
+            name = name,
+            mimeType = mimeType,
+            useFilesCollection = true,
+            folder = Environment.DIRECTORY_DOCUMENTS
+        )
+    }
+
+    private fun insertIntoMediaStore(
+        context: Context,
+        tempFile: File,
+        name: String,
+        mimeType: String,
+        useFilesCollection: Boolean,
+        folder: String
     ): Uri? {
         return try {
-            val isPdf = mimeType == "application/pdf"
-
             val cv = ContentValues().apply {
                 put(MediaStore.MediaColumns.DISPLAY_NAME, name)
                 put(MediaStore.MediaColumns.MIME_TYPE, mimeType)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    val folder = if (isPdf) Environment.DIRECTORY_DOCUMENTS
-                    else Environment.DIRECTORY_PICTURES
-                    put(MediaStore.MediaColumns.RELATIVE_PATH, "$folder/Image Master")
+                    put(MediaStore.MediaColumns.RELATIVE_PATH, "$folder/${AppConstants.DEFAULT_OUTPUT_FOLDER}")
                     put(MediaStore.MediaColumns.IS_PENDING, 1)
                 }
             }
 
-            // Always use Images collection for images, Files for PDF
-            val collection = if (isPdf) {
+            val collection = if (useFilesCollection) {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
                     MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
                 else
@@ -317,13 +361,11 @@ object ImageConverter {
             val resolver = context.contentResolver
             val uri = resolver.insert(collection, cv) ?: return null
 
-            // Write bytes
             resolver.openOutputStream(uri)?.use { out ->
                 FileInputStream(tempFile).use { inp -> inp.copyTo(out) }
                 out.flush()
             }
 
-            // Clear IS_PENDING
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 resolver.update(
                     uri,
@@ -331,78 +373,62 @@ object ImageConverter {
                     null, null
                 )
             }
-
             uri
         } catch (e: Exception) {
-            Log.e(TAG, "copyToMediaStore failed for $name", e)
+            Log.w(TAG, "insertIntoMediaStore failed for $name (files=$useFilesCollection): ${e.message}")
             null
         }
+    }
+
+    private fun scaleIfRequested(src: Bitmap, targetWidth: Int?, targetHeight: Int?): Bitmap {
+        val reqW = targetWidth?.takeIf { it > 0 }
+        val reqH = targetHeight?.takeIf { it > 0 }
+        if (reqW == null && reqH == null) return src
+
+        val outW: Int
+        val outH: Int
+        when {
+            reqW != null && reqH != null -> {
+                outW = reqW.coerceIn(1, 8192)
+                outH = reqH.coerceIn(1, 8192)
+            }
+            reqW != null -> {
+                outW = reqW.coerceIn(1, 8192)
+                outH = (src.height.toFloat() * outW / src.width).toInt().coerceIn(1, 8192)
+            }
+            else -> {
+                outH = reqH!!.coerceIn(1, 8192)
+                outW = (src.width.toFloat() * outH / src.height).toInt().coerceIn(1, 8192)
+            }
+        }
+
+        if (outW == src.width && outH == src.height) return src
+        val scaled = Bitmap.createScaledBitmap(src, outW, outH, true)
+        if (scaled !== src) src.recycle()
+        return scaled
     }
 
     // ─── Format helpers ───────────────────────────────────────────────────────
 
-    private fun resolveCompressFormat(format: String): Bitmap.CompressFormat {
+    private fun resolveCompressFormat(format: String, quality: Int = 90): Bitmap.CompressFormat {
         return when (format) {
             "PNG"  -> Bitmap.CompressFormat.PNG
-            "WEBP" -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-                Bitmap.CompressFormat.WEBP_LOSSLESS
-            else
+            "WEBP" -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                if (quality >= 100) Bitmap.CompressFormat.WEBP_LOSSLESS
+                else Bitmap.CompressFormat.WEBP_LOSSY
+            } else {
                 @Suppress("DEPRECATION") Bitmap.CompressFormat.WEBP
+            }
             else   -> Bitmap.CompressFormat.JPEG
         }
     }
 
-    private fun resolveExtension(format: String): String = when (format) {
-        "JPG", "JPEG" -> "jpg"
-        "PNG"  -> "png"
-        "WEBP" -> "webp"
-        "BMP"  -> "bmp"
-        "TIFF" -> "tiff"
-        "HEIC" -> "heic"
-        "PDF"  -> "pdf"
-        else   -> "jpg"
-    }
+    private fun resolveExtension(format: String): String = AppConstants.formatToExtension(format)
 
-    private fun resolveMimeType(format: String): String = when (format) {
-        "JPG", "JPEG" -> "image/jpeg"
-        "PNG"  -> "image/png"
-        "WEBP" -> "image/webp"
-        "BMP"  -> "image/bmp"
-        "TIFF" -> "image/tiff"
-        "HEIC" -> "image/heic"
-        "PDF"  -> "application/pdf"
-        else   -> "image/jpeg"
-    }
+    private fun resolveMimeType(format: String): String = AppConstants.formatToMimeType(format)
 
     private fun decodeBitmapWithRotation(context: Context, uri: Uri): Bitmap? {
-        return try {
-            val bitmap = context.contentResolver.openInputStream(uri)?.use { stream ->
-                BitmapFactory.decodeStream(stream)
-            } ?: return null
-
-            val rotation = context.contentResolver.openInputStream(uri)?.use { stream ->
-                val exif = ExifInterface(stream)
-                when (exif.getAttributeInt(
-                    ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL
-                )) {
-                    ExifInterface.ORIENTATION_ROTATE_90  -> 90f
-                    ExifInterface.ORIENTATION_ROTATE_180 -> 180f
-                    ExifInterface.ORIENTATION_ROTATE_270 -> 270f
-                    else -> 0f
-                }
-            } ?: 0f
-
-            if (rotation == 0f) return bitmap
-            val matrix = Matrix().apply { postRotate(rotation) }
-            val rotated = Bitmap.createBitmap(
-                bitmap, 0, 0, bitmap.width, bitmap.height, matrix, true
-            )
-            bitmap.recycle()
-            rotated
-        } catch (e: Exception) {
-            Log.e(TAG, "decodeBitmapWithRotation failed for $uri", e)
-            null
-        }
+        return UniversalImageDecoder.decodeUri(context, uri)
     }
 
     private fun getFileName(context: Context, uri: Uri): String {
@@ -419,14 +445,8 @@ object ImageConverter {
             context.contentResolver.openFileDescriptor(uri, "r")?.use {
                 it.statSize
             } ?: 0L
-        } catch (e: Exception) { 0L }
+        } catch (_: Exception) { 0L }
     }
 
     private fun getExtension(name: String): String = name.substringAfterLast('.', "jpg")
-
-    private fun generateOutputName(originalName: String, suffix: String, ext: String): String {
-        val base = originalName.substringBeforeLast('.')
-        val ts = System.currentTimeMillis()
-        return if (suffix.isBlank()) "${base}_$ts.$ext" else "${base}_${suffix}_$ts.$ext"
-    }
 }

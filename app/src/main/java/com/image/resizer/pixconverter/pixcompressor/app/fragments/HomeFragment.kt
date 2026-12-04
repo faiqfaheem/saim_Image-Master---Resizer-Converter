@@ -1,15 +1,11 @@
 package com.image.resizer.pixconverter.pixcompressor.app.fragments
 
-import android.content.Context
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.inputmethod.InputMethodManager
-import androidx.appcompat.app.AlertDialog
 import androidx.core.net.toUri
-import androidx.core.widget.doOnTextChanged
+import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.SavedStateViewModelFactory
@@ -18,14 +14,18 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 import com.image.resizer.pixconverter.pixcompressor.app.R
+import com.image.resizer.pixconverter.pixcompressor.app.activities.MainActivity
 import com.image.resizer.pixconverter.pixcompressor.app.adapters.RecentFilesAdapter
 import com.image.resizer.pixconverter.pixcompressor.app.adapters.ToolsAdapter
+import com.image.resizer.pixconverter.pixcompressor.app.ads.AdHelper
+import com.image.resizer.pixconverter.pixcompressor.app.ads.PreferencesKeys
 import com.image.resizer.pixconverter.pixcompressor.app.databinding.FragmentHomeBinding
-import com.image.resizer.pixconverter.pixcompressor.app.models.RecentFile
 import com.image.resizer.pixconverter.pixcompressor.app.models.ToolItem
+import com.image.resizer.pixconverter.pixcompressor.app.utils.FileUtils
 import com.image.resizer.pixconverter.pixcompressor.app.utils.ShareUtils
+import com.image.resizer.pixconverter.pixcompressor.app.utils.ToolAds
 import com.image.resizer.pixconverter.pixcompressor.app.viewmodel.HomeViewModel
 import kotlinx.coroutines.launch
 
@@ -38,7 +38,7 @@ class HomeFragment : BaseFragment() {
     }
     private lateinit var toolsAdapter: ToolsAdapter
     private lateinit var recentAdapter: RecentFilesAdapter
-    private var privacyDialog: AlertDialog? = null
+    private var loadedNativeAd: NativeAd? = null
 
     private val toolItems: List<ToolItem> by lazy {
         listOf(
@@ -46,43 +46,58 @@ class HomeFragment : BaseFragment() {
                 iconRes = R.drawable.ic_compress,
                 titleRes = R.string.tool_compressor_title,
                 subTitleRes = R.string.tool_compressor_sub,
-                navActionId = R.id.action_home_to_compressor
+                navActionId = R.id.action_home_to_compressor,
+                accentColorRes = R.color.tool_compress_accent,
+                iconBgColorRes = R.color.tool_compress_bg
             ),
             ToolItem(
                 iconRes = R.drawable.ic_convert,
                 titleRes = R.string.tool_converter_title,
                 subTitleRes = R.string.tool_converter_sub,
-                navActionId = R.id.action_home_to_converter
+                navActionId = R.id.action_home_to_converter,
+                accentColorRes = R.color.tool_convert_accent,
+                iconBgColorRes = R.color.tool_convert_bg
             ),
             ToolItem(
                 iconRes = R.drawable.ic_resize,
                 titleRes = R.string.tool_resizer_title,
                 subTitleRes = R.string.tool_resizer_sub,
-                navActionId = R.id.action_home_to_resizer
+                navActionId = R.id.action_home_to_resizer,
+                accentColorRes = R.color.tool_resize_accent,
+                iconBgColorRes = R.color.tool_resize_bg
             ),
             ToolItem(
                 iconRes = R.drawable.ic_crop,
                 titleRes = R.string.tool_crop_title,
                 subTitleRes = R.string.tool_crop_sub,
-                navActionId = R.id.action_home_to_crop
+                navActionId = R.id.action_home_to_crop,
+                accentColorRes = R.color.tool_crop_accent,
+                iconBgColorRes = R.color.tool_crop_bg
             ),
             ToolItem(
                 iconRes = R.drawable.ic_rotate,
                 titleRes = R.string.tool_rotate_title,
                 subTitleRes = R.string.tool_rotate_sub,
-                navActionId = R.id.action_home_to_rotate
+                navActionId = R.id.action_home_to_rotate,
+                accentColorRes = R.color.tool_rotate_accent,
+                iconBgColorRes = R.color.tool_rotate_bg
             ),
             ToolItem(
                 iconRes = R.drawable.ic_aspect_ratio,
                 titleRes = R.string.tool_aspect_title,
                 subTitleRes = R.string.tool_aspect_sub,
-                navActionId = R.id.action_home_to_aspect_ratio
+                navActionId = R.id.action_home_to_aspect_ratio,
+                accentColorRes = R.color.tool_aspect_accent,
+                iconBgColorRes = R.color.tool_aspect_bg
             )
         )
     }
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?): View {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
         return binding.root
     }
@@ -93,12 +108,8 @@ class HomeFragment : BaseFragment() {
         setupToolsRecyclerView()
         setupRecentFilesRecyclerView()
         setupClickListeners()
-        setupSearchListener()
         observeViewModel()
-
-        if (viewModel.shouldShowPrivacyDialog()) {
-            showPrivacyDialog()
-        }
+        loadHomeNativeAd()
     }
 
     override fun onResume() {
@@ -108,10 +119,25 @@ class HomeFragment : BaseFragment() {
 
     private fun applyWindowInsets() {
         binding.toolbar.applyStatusBarInsets()
+        binding.nestedScrollView.applyNavBarInsets()
     }
+
     private fun setupToolsRecyclerView() {
         toolsAdapter = ToolsAdapter { tool ->
-            findNavController().navigate(tool.navActionId)
+            val remoteKey = when (tool.navActionId) {
+                R.id.action_home_to_compressor -> PreferencesKeys.InterstitialToolCompress
+                R.id.action_home_to_converter -> PreferencesKeys.InterstitialToolConvert
+                R.id.action_home_to_resizer -> PreferencesKeys.InterstitialToolResize
+                R.id.action_home_to_crop -> PreferencesKeys.InterstitialToolCrop
+                R.id.action_home_to_rotate -> PreferencesKeys.InterstitialToolRotate
+                R.id.action_home_to_aspect_ratio -> PreferencesKeys.InterstitialToolAspect
+                else -> PreferencesKeys.InterstitialMain
+            }
+            ToolAds.showThen(requireActivity(), remoteKey) {
+                if (isAdded) {
+                    runCatching { findNavController().navigate(tool.navActionId) }
+                }
+            }
         }
         binding.rvTools.apply {
             layoutManager = GridLayoutManager(requireContext(), 2)
@@ -120,20 +146,25 @@ class HomeFragment : BaseFragment() {
             setHasFixedSize(true)
         }
         toolsAdapter.submitList(toolItems)
+        binding.tvToolsCount.text = getString(R.string.home_tools_count, toolItems.size)
     }
 
     private fun setupRecentFilesRecyclerView() {
         recentAdapter = RecentFilesAdapter(
             onShare = { file ->
-                ShareUtils.shareImage(
-                    requireContext(),
-                    file.uri.toUri()
-                )
+                val uri = file.uri.toUri()
+                val mime = ShareUtils.detectMimeType(requireContext(), uri, file.name)
+                ShareUtils.shareImage(requireContext(), uri, mime)
             },
             onDelete = { file ->
                 viewModel.deleteRecentFile(file)
             },
-            onClick = { file -> openImage(file) }
+            onClick = { file ->
+                com.image.resizer.pixconverter.pixcompressor.app.utils.RecentFilePreviewBottomSheet.show(
+                    this,
+                    file
+                )
+            }
         )
         binding.rvRecentFiles.apply {
             layoutManager = LinearLayoutManager(requireContext())
@@ -143,71 +174,34 @@ class HomeFragment : BaseFragment() {
         }
     }
 
-    private fun openImage(file: RecentFile) {
-        val uri = file.uri.toUri()
-        val intent = Intent(Intent.ACTION_VIEW).apply {
-            setDataAndType(uri, "image/*")
-            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        }
-        startActivity(intent)
-    }
-
     private fun setupClickListeners() = with(binding) {
-        ivSearch.setOnClickListener {
-            openSearch()
+        btnMenu.setOnClickListener {
+            (activity as? MainActivity)?.toggleDrawer()
         }
 
-        ivCloseSearch.setOnClickListener {
-            closeSearch()
+        cardSavedFiles.setOnClickListener {
+            ToolAds.showThen(requireActivity(), PreferencesKeys.InterstitialSavedFiles) {
+                if (isAdded) {
+                    val args = Bundle().apply {
+                        putBoolean("savedMode", true)
+                        putString("toolbarTitle", getString(R.string.home_saved_files_title))
+                    }
+                    runCatching { findNavController().navigate(R.id.action_home_to_recent_files, args) }
+                }
+            }
         }
 
         cardBatch.setOnClickListener {
-            findNavController().navigate(R.id.action_home_to_batch)
+            ToolAds.showThen(requireActivity(), PreferencesKeys.InterstitialBatch) {
+                if (isAdded) runCatching { findNavController().navigate(R.id.action_home_to_batch) }
+            }
         }
 
         tvViewAll.setOnClickListener {
-            findNavController().navigate(R.id.action_home_to_recent_files)
+            ToolAds.showThen(requireActivity(), PreferencesKeys.InterstitialRecentFiles) {
+                if (isAdded) runCatching { findNavController().navigate(R.id.action_home_to_recent_files) }
+            }
         }
-    }
-
-    private fun setupSearchListener() {
-        binding.etSearch.doOnTextChanged { text, _, _, _ ->
-            filterTools(text?.toString())
-        }
-    }
-
-    private fun openSearch() = with(binding) {
-        layoutHeaderTitle.visibility = View.GONE
-        layoutSearch.visibility = View.VISIBLE
-        etSearch.requestFocus()
-
-        val imm = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-        imm.showSoftInput(etSearch, InputMethodManager.SHOW_IMPLICIT)
-    }
-
-    private fun closeSearch() = with(binding) {
-        etSearch.text?.clear()
-        filterTools(null)
-        layoutSearch.visibility = View.GONE
-        layoutHeaderTitle.visibility = View.VISIBLE
-
-        val imm = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-        imm.hideSoftInputFromWindow(etSearch.windowToken, 0)
-    }
-
-    private fun filterTools(query: String?) {
-        if (query.isNullOrBlank()) {
-            toolsAdapter.submitList(toolItems)
-            return
-        }
-
-        val filteredList = toolItems.filter { item ->
-            val title = getString(item.titleRes)
-            val subtitle = getString(item.subTitleRes)
-            title.contains(query, ignoreCase = true) || subtitle.contains(query, ignoreCase = true)
-        }
-
-        toolsAdapter.submitList(filteredList)
     }
 
     private fun observeViewModel() {
@@ -223,31 +217,63 @@ class HomeFragment : BaseFragment() {
                             binding.layoutEmptyRecent.visibility = View.GONE
                             binding.rvRecentFiles.visibility = View.VISIBLE
                             binding.tvViewAll.visibility = View.VISIBLE
-                            recentAdapter.submitList(files.take(3))
+                            recentAdapter.submitFiles(files.take(3))
+                        }
+                    }
+                }
+                launch {
+                    viewModel.savedFilesCount.collect { count ->
+                        if (count <= 0) {
+                            binding.tvSavedFilesBadge.visibility = View.GONE
+                            binding.tvSavedFilesSub.text = getString(R.string.home_saved_files_empty)
+                        } else {
+                            binding.tvSavedFilesBadge.visibility = View.VISIBLE
+                            binding.tvSavedFilesBadge.text = count.toString()
+                            binding.tvSavedFilesSub.text = getString(R.string.home_saved_files_count, count)
+                        }
+                    }
+                }
+                launch {
+                    viewModel.homeStats.collect { stats ->
+                        binding.tvHeroBadge.text = if (stats.totalProcessed > 0) {
+                            getString(
+                                R.string.home_stats_badge,
+                                stats.totalProcessed,
+                                FileUtils.formatSize(stats.totalSavedBytes)
+                            )
+                        } else {
+                            getString(R.string.home_offline_badge)
                         }
                     }
                 }
             }
         }
     }
-    private fun showPrivacyDialog() {
-        privacyDialog = MaterialAlertDialogBuilder(requireContext())
-            .setTitle(R.string.privacy_policy_title)
-            .setMessage(R.string.privacy_policy_summary)
-            .setCancelable(false)
-            .setPositiveButton(R.string.accept) { _, _ ->
-                viewModel.onPrivacyAccepted()
+
+    private fun loadHomeNativeAd() {
+        AdHelper.loadNativeAd(
+            remoteKey = PreferencesKeys.NativeHome,
+            onLoaded = { nativeAd ->
+                if (!isAdded || _binding == null) {
+                    nativeAd.destroy()
+                    return@loadNativeAd
+                }
+                loadedNativeAd?.destroy()
+                loadedNativeAd = nativeAd
+                AdHelper.populateNativeAdView(nativeAd, binding.nativeAdView.nativeAdView)
+                binding.adNativeContainer.isVisible = true
+            },
+            onFailed = {
+                if (_binding != null) {
+                    binding.adNativeContainer.isVisible = false
+                }
             }
-            .setNegativeButton(R.string.view_policy) { _, _ ->
-                viewModel.onPrivacyAccepted()
-                findNavController().navigate(R.id.action_home_to_privacy_policy)
-            }
-            .show()
+        )
     }
 
     override fun onDestroyView() {
-        privacyDialog?.dismiss()
-        privacyDialog = null
+        loadedNativeAd?.destroy()
+        loadedNativeAd = null
         binding.rvTools.adapter = null
         binding.rvRecentFiles.adapter = null
         super.onDestroyView()

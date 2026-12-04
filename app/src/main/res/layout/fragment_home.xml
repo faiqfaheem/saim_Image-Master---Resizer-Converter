@@ -7,18 +7,18 @@
     android:background="?attr/colorBackground"
     android:orientation="vertical">
 
+    <!-- ── Top Header Bar ── -->
     <LinearLayout
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="?attr/colorBackground"
-        android:elevation="@dimen/_2sdp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="@dimen/_16sdp"
-        android:paddingTop="@dimen/_12sdp"
+        android:paddingTop="@dimen/_10sdp"
         android:paddingEnd="@dimen/_16sdp"
-        android:paddingBottom="@dimen/_8sdp">
+        android:paddingBottom="@dimen/_10sdp">
 
         <LinearLayout
             android:id="@+id/layoutHeaderTitle"
@@ -27,86 +27,60 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
+            <!-- 3D Drawer Menu Button -->
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/btnMenu"
+                android:layout_width="@dimen/_36sdp"
+                android:layout_height="@dimen/_36sdp"
+                android:background="@drawable/bg_header_icon_btn"
+                android:clickable="true"
+                android:contentDescription="@string/menu"
+                android:focusable="true"
+                android:padding="@dimen/_8sdp"
+                android:src="@drawable/ic_menu"
+                app:tint="?attr/colorTextPrimary" />
+
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:layout_marginEnd="@dimen/_8sdp"
                 android:layout_weight="1"
                 android:orientation="vertical">
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/app_name"
+                    android:ellipsize="end"
+                    android:letterSpacing="-0.02"
+                    android:maxLines="1"
+                    android:text="@string/home_brand_title"
                     android:textColor="?attr/colorTextPrimary"
-                    android:textSize="@dimen/_20ssp"
+                    android:textSize="@dimen/_17ssp"
                     android:textStyle="bold" />
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_2sdp"
-                    android:text="@string/home_subtitle"
+                    android:layout_marginTop="@dimen/_1sdp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="@string/splash_tagline"
                     android:textColor="?attr/colorTextSecondary"
-                    android:textSize="@dimen/_11ssp" />
+                    android:textSize="@dimen/_10ssp" />
 
             </LinearLayout>
 
-            <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/ivSearch"
-                android:layout_width="@dimen/_38sdp"
-                android:layout_height="@dimen/_38sdp"
-                android:background="@drawable/bg_tab_unselected"
-                android:clickable="true"
-                android:focusable="true"
-                android:padding="@dimen/_9sdp"
-                android:src="@drawable/ic_search"
-                app:tint="?attr/colorTextPrimary" />
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/layoutSearch"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:visibility="gone">
-
-            <androidx.appcompat.widget.AppCompatEditText
-                android:id="@+id/etSearch"
-                android:layout_width="0dp"
-                android:layout_height="@dimen/_38sdp"
-                android:layout_weight="1"
-                android:background="@drawable/bg_tab_unselected"
-                android:hint="Search tools..."
-                android:imeOptions="actionSearch"
-                android:inputType="text"
-                android:maxLines="1"
-                android:paddingHorizontal="@dimen/_12sdp"
-                android:textColor="?attr/colorTextPrimary"
-                android:textColorHint="?attr/colorTextHint"
-                android:textSize="@dimen/_12ssp" />
-
-            <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/ivCloseSearch"
-                android:layout_width="@dimen/_38sdp"
-                android:layout_height="@dimen/_38sdp"
-                android:layout_marginStart="@dimen/_8sdp"
-                android:background="@drawable/bg_tab_unselected"
-                android:clickable="true"
-                android:focusable="true"
-                android:padding="@dimen/_9sdp"
-                android:src="@drawable/ic_close"
-                app:tint="?attr/colorTextPrimary" />
         </LinearLayout>
     </LinearLayout>
 
+    <!-- ── Scrollable Dashboard ── -->
     <androidx.core.widget.NestedScrollView
         android:id="@+id/nestedScrollView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:clipToPadding="true"
+        android:clipToPadding="false"
         android:overScrollMode="never">
 
         <LinearLayout
@@ -115,59 +89,303 @@
             android:orientation="vertical"
             android:paddingBottom="@dimen/_24sdp">
 
+            <!-- ── Compact Hero Gradient Showcase Card ── -->
             <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardHero"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/_110sdp"
+                android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/_16sdp"
-                android:layout_marginTop="@dimen/_7sdp"
+                android:layout_marginTop="@dimen/_2sdp"
                 android:layout_marginEnd="@dimen/_16sdp"
                 app:cardBackgroundColor="@color/brand_primary_500"
                 app:cardCornerRadius="@dimen/_18sdp"
-                app:cardElevation="0dp">
+                app:cardElevation="@dimen/_3sdp"
+                app:strokeWidth="0dp">
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="@dimen/_20sdp">
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_hero_gradient">
+
+                    <!-- Decorative glow & rings -->
+                    <View
+                        android:layout_width="@dimen/_92sdp"
+                        android:layout_height="@dimen/_92sdp"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="-32dp"
+                        android:layout_marginEnd="-20dp"
+                        android:alpha="0.16"
+                        android:background="@drawable/bg_circle_decoration" />
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:layout_width="@dimen/_82sdp"
+                        android:layout_height="@dimen/_82sdp"
+                        android:layout_gravity="bottom|end"
+                        android:alpha="0.14"
+                        android:contentDescription="@null"
+                        android:src="@drawable/bg_batch_decoration" />
 
                     <LinearLayout
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:orientation="vertical"
+                        android:paddingStart="@dimen/_15sdp"
+                        android:paddingTop="@dimen/_12sdp"
+                        android:paddingEnd="@dimen/_15sdp"
+                        android:paddingBottom="@dimen/_13sdp">
+
+                        <!-- Glass Status / Stats Pill -->
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/tvHeroBadge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill_glass"
+                            android:paddingHorizontal="@dimen/_9sdp"
+                            android:paddingVertical="@dimen/_3sdp"
+                            android:text="@string/home_offline_badge"
+                            android:textColor="#FFFFFF"
+                            android:textSize="@dimen/_8ssp"
+                            android:textStyle="bold" />
 
                         <androidx.appcompat.widget.AppCompatTextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_7sdp"
+                            android:letterSpacing="-0.02"
                             android:text="@string/home_banner_title"
                             android:textColor="#FFFFFF"
                             android:textSize="@dimen/_15ssp"
                             android:textStyle="bold" />
 
                         <androidx.appcompat.widget.AppCompatTextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_4sdp"
-                            android:alpha="0.8"
+                            android:layout_marginTop="@dimen/_2sdp"
+                            android:layout_marginEnd="@dimen/_20sdp"
+                            android:alpha="0.9"
+                            android:maxLines="1"
+                            android:ellipsize="end"
                             android:text="@string/home_banner_sub"
                             android:textColor="#FFFFFF"
-                            android:textSize="@dimen/_11ssp" />
+                            android:textSize="@dimen/_10ssp" />
+
+                        <!-- Studio Capability Pills -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/_9sdp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_pill_glass"
+                                android:maxLines="1"
+                                android:paddingHorizontal="@dimen/_8sdp"
+                                android:paddingVertical="@dimen/_3sdp"
+                                android:text="@string/home_hero_pill_formats"
+                                android:textColor="#FFFFFF"
+                                android:textSize="@dimen/_8ssp"
+                                android:textStyle="bold" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:background="@drawable/bg_pill_glass"
+                                android:maxLines="1"
+                                android:paddingHorizontal="@dimen/_8sdp"
+                                android:paddingVertical="@dimen/_3sdp"
+                                android:text="@string/home_hero_pill_private"
+                                android:textColor="#FFFFFF"
+                                android:textSize="@dimen/_8ssp"
+                                android:textStyle="bold" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="@dimen/_5sdp"
+                                android:background="@drawable/bg_pill_glass"
+                                android:maxLines="1"
+                                android:paddingHorizontal="@dimen/_8sdp"
+                                android:paddingVertical="@dimen/_3sdp"
+                                android:text="@string/home_hero_pill_batch"
+                                android:textColor="#FFFFFF"
+                                android:textSize="@dimen/_8ssp"
+                                android:textStyle="bold" />
+
+                        </LinearLayout>
 
                     </LinearLayout>
 
-                    <androidx.appcompat.widget.AppCompatImageView
-                        android:layout_width="@dimen/_70sdp"
-                        android:layout_height="@dimen/_70sdp"
-                        android:alpha="0.2"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_compress" />
-
-                </LinearLayout>
+                </FrameLayout>
 
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- ── Clear Separation Between Header & Batch Studio ── -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginHorizontal="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_16sdp"
+                android:background="?attr/colorDivider" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/_16sdp"
+                android:paddingTop="@dimen/_14sdp"
+                android:paddingEnd="@dimen/_16sdp"
+                android:paddingBottom="@dimen/_8sdp">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:letterSpacing="-0.01"
+                    android:text="@string/home_batch_section_title"
+                    android:textColor="?attr/colorTextPrimary"
+                    android:textSize="@dimen/_15ssp"
+                    android:textStyle="bold" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_badge"
+                    android:paddingHorizontal="@dimen/_9sdp"
+                    android:paddingVertical="@dimen/_3sdp"
+                    android:text="@string/home_batch_badge"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="@dimen/_10ssp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- ── Featured Batch Processing Banner Card ── -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardBatch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:layout_marginEnd="@dimen/_16sdp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="@color/batch_gradient_start"
+                app:cardCornerRadius="@dimen/_18sdp"
+                app:cardElevation="@dimen/_3sdp"
+                app:strokeWidth="0dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_batch_gradient">
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:layout_width="@dimen/_68sdp"
+                        android:layout_height="@dimen/_68sdp"
+                        android:layout_gravity="bottom|end"
+                        android:alpha="0.14"
+                        android:contentDescription="@null"
+                        android:src="@drawable/bg_batch_decoration" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/_14sdp"
+                        android:paddingTop="@dimen/_13sdp"
+                        android:paddingEnd="@dimen/_14sdp"
+                        android:paddingBottom="@dimen/_13sdp">
+
+                        <FrameLayout
+                            android:layout_width="@dimen/_40sdp"
+                            android:layout_height="@dimen/_40sdp"
+                            android:background="@drawable/bg_pill_glass">
+
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="@dimen/_20sdp"
+                                android:layout_height="@dimen/_20sdp"
+                                android:layout_gravity="center"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_batch"
+                                app:tint="#FFFFFF" />
+
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/_11sdp"
+                            android:layout_marginEnd="@dimen/_8sdp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <androidx.appcompat.widget.AppCompatTextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/tool_batch_title"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="@dimen/_13ssp"
+                                    android:textStyle="bold" />
+
+                                <androidx.appcompat.widget.AppCompatTextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="@dimen/_6sdp"
+                                    android:background="@drawable/bg_pill_glass"
+                                    android:paddingHorizontal="@dimen/_6sdp"
+                                    android:paddingVertical="@dimen/_1sdp"
+                                    android:text="@string/home_batch_badge"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="@dimen/_8ssp"
+                                    android:textStyle="bold" />
+
+                            </LinearLayout>
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/_2sdp"
+                                android:alpha="0.85"
+                                android:text="@string/tool_batch_sub"
+                                android:textColor="#FFFFFF"
+                                android:textSize="@dimen/_10ssp" />
+
+                        </LinearLayout>
+
+                        <FrameLayout
+                            android:layout_width="@dimen/_28sdp"
+                            android:layout_height="@dimen/_28sdp"
+                            android:background="@drawable/bg_batch_icon">
+
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="@dimen/_13sdp"
+                                android:layout_height="@dimen/_13sdp"
+                                android:layout_gravity="center"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_arrow_forward"
+                                app:tint="#FFFFFF" />
+
+                        </FrameLayout>
+
+                    </LinearLayout>
+
+                </FrameLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ── Tools Section Header ── -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -182,30 +400,70 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:letterSpacing="-0.01"
                     android:text="@string/tools_label"
                     android:textColor="?attr/colorTextPrimary"
                     android:textSize="@dimen/_15ssp"
                     android:textStyle="bold" />
 
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvToolsCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_badge"
+                    android:paddingHorizontal="@dimen/_9sdp"
+                    android:paddingVertical="@dimen/_3sdp"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="@dimen/_10ssp"
+                    android:textStyle="bold"
+                    tools:text="6 tools" />
+
             </LinearLayout>
 
+            <!-- 2-Column Color-Coded Tools Grid -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvTools"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="@dimen/_12sdp"
+                android:layout_marginHorizontal="@dimen/_11sdp"
                 android:clipToPadding="false"
                 android:nestedScrollingEnabled="false"
                 android:overScrollMode="never"
                 tools:listitem="@layout/item_tool" />
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardBatch"
+            <!-- Empty Search Feedback -->
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/tvNoToolsFound"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/_16sdp"
-                android:layout_marginTop="@dimen/_14sdp"
-                android:layout_marginEnd="@dimen/_16sdp"
+                android:gravity="center"
+                android:paddingVertical="@dimen/_20sdp"
+                android:text="@string/home_no_tools_found"
+                android:textColor="?attr/colorTextHint"
+                android:textSize="@dimen/_12ssp"
+                android:visibility="gone" />
+
+            <!-- ── Native Ad Container (between Tools Grid and Batch Card; hidden unless loaded) ── -->
+            <FrameLayout
+                android:id="@+id/adNativeContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:visibility="gone">
+
+                <include
+                    android:id="@+id/nativeAdView"
+                    layout="@layout/item_native_ad_small" />
+            </FrameLayout>
+
+            <!-- ── Saved Files Quick Access (Above Recent Files) ── -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardSavedFiles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_16sdp"
+                android:layout_marginTop="@dimen/_16sdp"
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
@@ -220,69 +478,84 @@
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="@dimen/_16sdp"
-                    android:paddingTop="@dimen/_14sdp"
-                    android:paddingEnd="@dimen/_16sdp"
-                    android:paddingBottom="@dimen/_14sdp">
+                    android:paddingHorizontal="@dimen/_14sdp"
+                    android:paddingVertical="@dimen/_11sdp">
 
                     <FrameLayout
-                        android:layout_width="@dimen/_44sdp"
-                        android:layout_height="@dimen/_44sdp"
-                        android:background="@drawable/bg_tool_icon_circle">
+                        android:layout_width="@dimen/_38sdp"
+                        android:layout_height="@dimen/_38sdp"
+                        android:background="@drawable/bg_tool_icon_squircle"
+                        android:backgroundTint="@color/tool_resize_bg">
 
                         <androidx.appcompat.widget.AppCompatImageView
-                            android:layout_width="@dimen/_22sdp"
-                            android:layout_height="@dimen/_22sdp"
+                            android:layout_width="@dimen/_19sdp"
+                            android:layout_height="@dimen/_19sdp"
                             android:layout_gravity="center"
                             android:contentDescription="@null"
-                            android:src="@drawable/ic_batch"
-                            app:tint="@color/brand_primary_500" />
-
+                            android:src="@drawable/ic_folder"
+                            app:tint="@color/tool_resize_accent" />
                     </FrameLayout>
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/_12sdp"
+                        android:layout_marginStart="@dimen/_11sdp"
+                        android:layout_marginEnd="@dimen/_8sdp"
                         android:layout_weight="1"
                         android:orientation="vertical">
 
                         <androidx.appcompat.widget.AppCompatTextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/tool_batch_title"
+                            android:text="@string/home_saved_files_title"
                             android:textColor="?attr/colorTextPrimary"
                             android:textSize="@dimen/_13ssp"
                             android:textStyle="bold" />
 
                         <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/tvSavedFilesSub"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="@dimen/_2sdp"
-                            android:text="@string/tool_batch_sub"
+                            android:layout_marginTop="@dimen/_1sdp"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="@string/home_saved_files_empty"
                             android:textColor="?attr/colorTextSecondary"
-                            android:textSize="@dimen/_11ssp" />
-
+                            android:textSize="@dimen/_10ssp" />
                     </LinearLayout>
 
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/tvSavedFilesBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="@dimen/_6sdp"
+                        android:background="@drawable/bg_badge"
+                        android:paddingHorizontal="@dimen/_8sdp"
+                        android:paddingVertical="@dimen/_3sdp"
+                        android:textColor="?attr/colorPrimary"
+                        android:textSize="@dimen/_10ssp"
+                        android:textStyle="bold"
+                        android:visibility="gone"
+                        tools:text="12"
+                        tools:visibility="visible" />
+
                     <androidx.appcompat.widget.AppCompatImageView
-                        android:layout_width="@dimen/_16sdp"
-                        android:layout_height="@dimen/_16sdp"
+                        android:layout_width="@dimen/_15sdp"
+                        android:layout_height="@dimen/_15sdp"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_arrow_forward"
                         app:tint="?attr/colorTextHint" />
-
                 </LinearLayout>
-
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- ── Recent Files Section ── -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingStart="@dimen/_16sdp"
-                android:paddingTop="@dimen/_18sdp"
+                android:paddingTop="@dimen/_16sdp"
                 android:paddingEnd="@dimen/_16sdp"
                 android:paddingBottom="@dimen/_8sdp">
 
@@ -290,6 +563,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:letterSpacing="-0.01"
                     android:text="@string/recent_files_label"
                     android:textColor="?attr/colorTextPrimary"
                     android:textSize="@dimen/_15ssp"
@@ -302,41 +576,74 @@
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:clickable="true"
                     android:focusable="true"
-                    android:paddingHorizontal="@dimen/_6sdp"
+                    android:paddingHorizontal="@dimen/_8sdp"
                     android:paddingVertical="@dimen/_4sdp"
                     android:text="@string/view_all"
-                    android:textColor="@color/brand_primary_500"
-                    android:textSize="@dimen/_12ssp"
+                    android:textColor="?attr/colorPrimary"
+                    android:textSize="@dimen/_11ssp"
                     android:textStyle="bold"
-                    android:visibility="gone" />
+                    android:visibility="gone"
+                    tools:visibility="visible" />
 
             </LinearLayout>
 
-            <LinearLayout
+            <!-- Polished Empty Recent Card -->
+            <com.google.android.material.card.MaterialCardView
                 android:id="@+id/layoutEmptyRecent"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/_90sdp"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:visibility="visible">
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/_16sdp"
+                android:visibility="visible"
+                app:cardBackgroundColor="?attr/colorCardBackground"
+                app:cardCornerRadius="@dimen/_16sdp"
+                app:cardElevation="0dp"
+                app:strokeColor="?attr/colorStroke"
+                app:strokeWidth="@dimen/_1sdp">
 
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:layout_width="@dimen/_32sdp"
-                    android:layout_height="@dimen/_32sdp"
-                    android:alpha="0.25"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_image_placeholder"
-                    app:tint="?attr/colorTextSecondary" />
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/_8sdp"
-                    android:text="@string/no_recent_files"
-                    android:textColor="?attr/colorTextHint"
-                    android:textSize="@dimen/_11ssp" />
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingHorizontal="@dimen/_20sdp"
+                    android:paddingVertical="@dimen/_22sdp">
 
-            </LinearLayout>
+                    <FrameLayout
+                        android:layout_width="@dimen/_44sdp"
+                        android:layout_height="@dimen/_44sdp"
+                        android:background="@drawable/bg_tool_icon_circle">
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:layout_width="@dimen/_22sdp"
+                            android:layout_height="@dimen/_22sdp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_image_placeholder"
+                            app:tint="?attr/colorPrimary" />
+
+                    </FrameLayout>
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:text="@string/no_recent_files"
+                        android:textColor="?attr/colorTextPrimary"
+                        android:textSize="@dimen/_12ssp"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_3sdp"
+                        android:gravity="center"
+                        android:text="@string/home_empty_recent_sub"
+                        android:textColor="?attr/colorTextSecondary"
+                        android:textSize="@dimen/_10ssp" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvRecentFiles"
@@ -349,6 +656,7 @@
                 android:visibility="gone"
                 tools:listitem="@layout/item_recent_file"
                 tools:visibility="visible" />
+
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </LinearLayout>

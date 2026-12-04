@@ -1,6 +1,7 @@
 package com.image.resizer.pixconverter.pixcompressor.app.utils
 
 import android.util.Log
+import com.image.resizer.pixconverter.pixcompressor.app.constants.AppConstants
 import com.image.resizer.pixconverter.pixcompressor.app.constants.PaperKeys
 import com.image.resizer.pixconverter.pixcompressor.app.models.RecentFile
 import com.image.resizer.pixconverter.pixcompressor.app.models.SettingsModel
@@ -98,20 +99,20 @@ object PaperUtils {
     fun getTotalSavedSpace(): Long = safeRead(PaperKeys.KEY_SAVED_SPACE, 0L)
 
     fun getSettings(): SettingsModel {
-        val storedModel = safeRead<SettingsModel?>(PaperKeys.SETTINGS, null)
-        return storedModel ?: SettingsModel(
+        return SettingsModel(
             theme = getTheme(),
             language = getLanguage(),
             saveLocation = getSaveLocation(),
             saveLocationUri = getSaveLocationUri(),
             compressionQuality = getCompressionQuality(),
             keepExifMetadata = getKeepExifMetadata(),
-            notificationsEnabled = getNotificationsEnabled()
+            notificationsEnabled = getNotificationsEnabled(),
+            defaultFormat = getDefaultFormat(),
+            filenamePrefix = getFilenamePrefix()
         )
     }
 
     fun saveSettings(s: SettingsModel) {
-        safeWrite(PaperKeys.SETTINGS, s)
         saveTheme(s.theme)
         saveLanguage(s.language)
         saveSaveLocation(s.saveLocation)
@@ -119,15 +120,17 @@ object PaperUtils {
         saveCompressionQuality(s.compressionQuality)
         saveKeepExifMetadata(s.keepExifMetadata)
         saveNotificationsEnabled(s.notificationsEnabled)
+        saveDefaultFormat(s.defaultFormat)
+        saveFilenamePrefix(s.filenamePrefix)
     }
 
-    fun getTheme(): String         = safeRead(PaperKeys.THEME, "system")
+    fun getTheme(): String         = safeRead(PaperKeys.THEME, AppConstants.THEME_SYSTEM)
     fun saveTheme(v: String)       = safeWrite(PaperKeys.THEME, v)
 
-    fun getLanguage(): String      = safeRead(PaperKeys.LANGUAGE, "en")
+    fun getLanguage(): String      = safeRead(PaperKeys.LANGUAGE, AppConstants.LANGUAGE_SYSTEM)
     fun saveLanguage(v: String)    = safeWrite(PaperKeys.LANGUAGE, v)
 
-    fun getCompressionQuality(): Int   = safeRead(PaperKeys.COMPRESSION_QUALITY, 80)
+    fun getCompressionQuality(): Int   = safeRead(PaperKeys.COMPRESSION_QUALITY, AppConstants.QUALITY_DEFAULT)
     fun saveCompressionQuality(v: Int) = safeWrite(PaperKeys.COMPRESSION_QUALITY, v)
 
     fun getKeepExifMetadata(): Boolean    = safeRead(PaperKeys.KEEP_EXIF_METADATA, true)
@@ -141,6 +144,12 @@ object PaperUtils {
 
     fun getSaveLocationUri(): String   = safeRead(PaperKeys.SAVE_LOCATION_URI, "")
     fun saveSaveLocationUri(v: String) = safeWrite(PaperKeys.SAVE_LOCATION_URI, v)
+
+    fun getDefaultFormat(): String     = safeRead(PaperKeys.DEFAULT_FORMAT, AppConstants.DEFAULT_OUTPUT_FORMAT)
+    fun saveDefaultFormat(v: String)   = safeWrite(PaperKeys.DEFAULT_FORMAT, v)
+
+    fun getFilenamePrefix(): String    = safeRead(PaperKeys.FILENAME_PREFIX, AppConstants.DEFAULT_FILENAME_PREFIX)
+    fun saveFilenamePrefix(v: String)  = safeWrite(PaperKeys.FILENAME_PREFIX, v)
 
     fun isPrivacyAccepted(): Boolean      = safeRead(PaperKeys.PRIVACY_ACCEPTED, false)
     fun setPrivacyAccepted(v: Boolean)    = safeWrite(PaperKeys.PRIVACY_ACCEPTED, v)

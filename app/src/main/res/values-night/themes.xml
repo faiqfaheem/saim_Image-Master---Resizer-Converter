@@ -13,8 +13,8 @@
 
         <item name="colorSecondary">@color/brand_cyan_400</item>
         <item name="colorOnSecondary">#001F26</item>
-        <item name="colorSecondaryContainer">@color/brand_cyan_600</item>
-        <item name="colorOnSecondaryContainer">@color/brand_cyan_300</item>
+        <item name="colorSecondaryContainer">@color/dark_nav_indicator</item>
+        <item name="colorOnSecondaryContainer">@color/brand_primary_200</item>
 
         <item name="colorTertiary">@color/brand_amber_400</item>
         <item name="colorOnTertiary">#422C00</item>
@@ -45,6 +45,8 @@
         <item name="colorDivider">@color/dark_divider</item>
         <item name="colorIconBg">@color/dark_icon_bg</item>
         <item name="colorOpType">@color/op_type_dark</item>
+        <item name="colorNavBackground">@color/dark_nav_bg</item>
+        <item name="colorNavIndicator">@color/dark_nav_indicator</item>
 
         <!-- ── System bars (edge-to-edge) ── -->
         <item name="android:statusBarColor">@android:color/transparent</item>
@@ -200,14 +202,21 @@
         <item name="itemIconTint">@color/bottom_nav_icon_tint</item>
         <item name="itemTextColor">@color/bottom_nav_icon_tint</item>
         <item name="labelVisibilityMode">labeled</item>
-        <item name="elevation">8dp</item>
-        <item name="android:background">?attr/colorCardBackground</item>
+        <item name="elevation">0dp</item>
+        <item name="android:background">@android:color/transparent</item>
     </style>
 
     <style name="Widget.App.BottomNavIndicator"
         parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
-        <item name="android:color">@color/brand_primary_800</item>
-        <item name="shapeAppearance">@style/ShapeAppearance.App.Medium</item>
+        <item name="android:color">@color/dark_nav_indicator</item>
+        <item name="android:width">60dp</item>
+        <item name="android:height">32dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.App.Pill</item>
+    </style>
+
+    <style name="ShapeAppearance.App.Pill" parent="ShapeAppearance.Material3.Corner.Full">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
     </style>
 
     <!-- Window animation (same for both themes) -->

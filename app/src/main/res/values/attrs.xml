@@ -10,4 +10,6 @@
     <attr name="colorDivider" format="color" />
     <attr name="colorIconBg" format="color" />
     <attr name="colorOpType" format="color" />
+    <attr name="colorNavBackground" format="color" />
+    <attr name="colorNavIndicator" format="color" />
 </resources>

@@ -32,6 +32,8 @@ class ConversionRepository(private val context: Context) {
                 sourceUri = sourceUri,
                 targetFormat = targetFormat.trim().uppercase(),
                 quality = quality.coerceIn(1, 100),
+                targetWidth = width,
+                targetHeight = height,
                 onProgress = onProgress
             )
             persistResult(result)
@@ -64,15 +66,19 @@ class ConversionRepository(private val context: Context) {
     suspend fun convertPdfToImages(
         pdfUri: Uri,
         quality: Int = AppConstants.QUALITY_HIGH,
+        targetFormat: String = AppConstants.FORMAT_JPG,
         onPageProgress: (current: Int, total: Int) -> Unit = { _, _ -> }
     ): Result<List<Uri>> = withContext(Dispatchers.IO) {
         runCatching {
-            ImageConverter.convertPdfToImages(
+            val uris = ImageConverter.convertPdfToImages(
                 context = context,
                 pdfUri = pdfUri,
                 quality = quality.coerceIn(1, 100),
+                targetFormat = targetFormat,
                 onProgress = onPageProgress
             )
+            uris.forEach { persistPdfResult(it) }
+            uris
         }.onFailure {
             Log.e(TAG, "convertPdfToImages failed", it)
         }

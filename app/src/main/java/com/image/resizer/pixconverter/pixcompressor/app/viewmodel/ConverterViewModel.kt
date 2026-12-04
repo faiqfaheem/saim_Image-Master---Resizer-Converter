@@ -87,7 +87,7 @@ class ConverterViewModel(
         }
     }
 
-    fun convert(sourceUri: Uri) {
+    fun convert(sourceUri: Uri, targetWidth: Int? = null, targetHeight: Int? = null) {
         batchJob?.cancel()
         batchJob = viewModelScope.launch {
             _uiState.value = UiState.Progress(0)
@@ -95,6 +95,8 @@ class ConverterViewModel(
                 sourceUri = sourceUri,
                 targetFormat = _targetFormat.value,
                 quality = _quality.value,
+                width = targetWidth,
+                height = targetHeight,
                 onProgress = { _uiState.value = UiState.Progress(it) }
             ).fold(
                 onSuccess = { _uiState.value = UiState.Success(it) },
@@ -103,7 +105,7 @@ class ConverterViewModel(
         }
     }
 
-    fun convertBatch(uris: List<Uri>) {
+    fun convertBatch(uris: List<Uri>, targetWidth: Int? = null, targetHeight: Int? = null) {
         batchJob?.cancel()
         batchJob = viewModelScope.launch {
             var doneCount = 0
@@ -116,6 +118,8 @@ class ConverterViewModel(
                     sourceUri = uri,
                     targetFormat = _targetFormat.value,
                     quality = _quality.value,
+                    width = targetWidth,
+                    height = targetHeight,
                     onProgress = { percent ->
                         val overall = (index * 100 + percent) / uris.size
                         _uiState.value = UiState.Progress(overall)
@@ -162,6 +166,31 @@ class ConverterViewModel(
                     Log.e(TAG, "convertBatchToPdf failed", e)
                     _uiState.value = UiState.Error(e.message ?: "PDF merge failed")
                     _batchEvents.emit(BatchEvent.BatchCancelled)
+                }
+            )
+        }
+    }
+
+    fun convertPdfToImages(pdfUri: Uri, outputFormat: String = "JPG") {
+        batchJob?.cancel()
+        batchJob = viewModelScope.launch {
+            _uiState.value = UiState.Progress(0)
+            conversionRepo.convertPdfToImages(
+                pdfUri = pdfUri,
+                quality = _quality.value,
+                targetFormat = outputFormat,
+                onPageProgress = { current, total ->
+                    if (total > 0) {
+                        _uiState.value = UiState.Progress((current * 100) / total)
+                    }
+                }
+            ).fold(
+                onSuccess = { uris ->
+                    _uiState.value = UiState.PdfSuccess(uris)
+                },
+                onFailure = { e ->
+                    Log.e(TAG, "convertPdfToImages failed", e)
+                    _uiState.value = UiState.Error(e.message ?: "PDF extraction failed")
                 }
             )
         }

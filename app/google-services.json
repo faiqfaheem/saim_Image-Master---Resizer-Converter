@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "391177022734",
+    "project_id": "image-converter-227c5",
+    "storage_bucket": "image-converter-227c5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:391177022734:android:b23c9553ac8d624a2ebb5f",
+        "android_client_info": {
+          "package_name": "com.image.resizer.pixconverter.pixcompressor.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDmvzN6eVWSWPOW98glc3zfRY17_bY18OM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

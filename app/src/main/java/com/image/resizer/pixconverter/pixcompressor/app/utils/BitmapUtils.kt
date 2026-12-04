@@ -25,12 +25,13 @@ object BitmapUtils {
 
             val bitmap = context.contentResolver.openInputStream(uri)?.use {
                 BitmapFactory.decodeStream(it, null, options)
-            } ?: return null
+            } ?: return UniversalImageDecoder.decodeUri(
+                context, uri, maxOf(reqWidth, reqHeight)
+            )
 
             correctOrientation(context, uri, bitmap)
         } catch (e: Exception) {
-            e.printStackTrace()
-            null
+            UniversalImageDecoder.decodeUri(context, uri, maxOf(reqWidth, reqHeight))
         }
     }
 

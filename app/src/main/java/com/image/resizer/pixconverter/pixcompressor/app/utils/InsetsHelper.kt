@@ -6,17 +6,33 @@ import android.graphics.Color
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.ColorInt
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updateLayoutParams
 
 object InsetsHelper {
+
+    fun isDarkTheme(activity: Activity): Boolean = when (AppCompatDelegate.getDefaultNightMode()) {
+        AppCompatDelegate.MODE_NIGHT_YES -> true
+        AppCompatDelegate.MODE_NIGHT_NO -> false
+        else -> (activity.resources.configuration.uiMode and
+            Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+    }
+
     fun enableEdgeToEdge(activity: Activity) {
+        val dark = isDarkTheme(activity)
         if (activity is ComponentActivity) {
-            activity.enableEdgeToEdge()
+            val style = if (dark) {
+                SystemBarStyle.dark(Color.TRANSPARENT)
+            } else {
+                SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+            }
+            activity.enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
         } else {
             WindowCompat.setDecorFitsSystemWindows(activity.window, false)
             @Suppress("DEPRECATION")
@@ -28,9 +44,7 @@ object InsetsHelper {
     }
 
     fun applyAutoBarIcons(activity: Activity) {
-        val isDarkTheme = (activity.resources.configuration.uiMode and
-                Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-        setLightBackgroundIcons(activity, lightBackground = !isDarkTheme)
+        setLightBackgroundIcons(activity, lightBackground = !isDarkTheme(activity))
     }
 
     fun setLightBackgroundIcons(activity: Activity, lightBackground: Boolean) {
@@ -40,6 +54,7 @@ object InsetsHelper {
     }
 
     fun setStatusBarColor(activity: Activity, @ColorInt color: Int, lightIcons: Boolean) {
+        @Suppress("DEPRECATION")
         activity.window.statusBarColor = color
         val controller = WindowCompat.getInsetsController(activity.window, activity.window.decorView)
         controller.isAppearanceLightStatusBars = !lightIcons

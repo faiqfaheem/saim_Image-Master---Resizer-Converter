@@ -1,7 +1,11 @@
 package com.image.resizer.pixconverter.pixcompressor.app.adapters
 
+import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.widget.ImageViewCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -28,7 +32,19 @@ class ToolsAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(item: ToolItem) {
+            val context = binding.root.context
+            val accentColor = ContextCompat.getColor(context, item.accentColorRes)
+            val iconBgColor = ContextCompat.getColor(context, item.iconBgColorRes)
+
             binding.ivToolIcon.setImageResource(item.iconRes)
+            ImageViewCompat.setImageTintList(
+                binding.ivToolIcon,
+                ColorStateList.valueOf(accentColor)
+            )
+            ViewCompat.setBackgroundTintList(
+                binding.iconBg,
+                ColorStateList.valueOf(iconBgColor)
+            )
             binding.tvToolTitle.setText(item.titleRes)
             binding.tvToolSubtitle.setText(item.subTitleRes)
             binding.root.setOnClickListener { onToolClick(item) }

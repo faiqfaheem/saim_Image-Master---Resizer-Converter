@@ -42,27 +42,37 @@ class PrivacyPolicyFragment : BaseFragment() {
         if (showButtons) {
             binding.toolbar.navigationIcon = null
         } else {
-            binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
+            binding.toolbar.setNavigationOnClickListener {
+                if (isAdded) runCatching { findNavController().navigateUp() }
+            }
         }
     }
 
-    private fun setupButtons() = with(binding) {
-        if (!showButtons) {
-            btnAccept.visibility  = View.GONE
-            btnDecline.visibility = View.GONE
-            return
-        }
+    private fun setupButtons() {
+        with(binding) {
+            if (!showButtons) {
+                btnAccept.visibility = View.GONE
+                btnDecline.visibility = View.GONE
+                return
+            }
 
-        btnAccept.visibility  = View.VISIBLE
-        btnDecline.visibility = View.VISIBLE
+            btnAccept.visibility = View.VISIBLE
+            btnDecline.visibility = View.VISIBLE
 
-        btnAccept.setOnClickListener {
-            runCatching { PaperUtils.setPrivacyAccepted(true) }
-            findNavController().navigate(com.image.resizer.pixconverter.pixcompressor.app.R.id.action_privacy_to_home)
-        }
+            btnAccept.setOnClickListener {
+                runCatching { PaperUtils.setPrivacyAccepted(true) }
+                if (isAdded) {
+                    runCatching {
+                        findNavController().navigate(
+                            com.image.resizer.pixconverter.pixcompressor.app.R.id.action_privacy_to_home
+                        )
+                    }
+                }
+            }
 
-        btnDecline.setOnClickListener {
-            requireActivity().finish()
+            btnDecline.setOnClickListener {
+                requireActivity().finish()
+            }
         }
     }
 

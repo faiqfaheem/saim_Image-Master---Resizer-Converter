@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Checked → white thumb -->
     <item android:color="#FFFFFF" android:state_checked="true" android:state_enabled="true" />
-    <!-- Unchecked → grey thumb -->
-    <item android:color="#9B95BF" android:state_enabled="true" />
-    <!-- Disabled -->
-    <item android:color="#C5BFDF" />
+    <item android:color="@color/switch_unchecked_thumb" android:state_enabled="true" />
+    <item android:color="@color/switch_disabled_track" />
 </selector>

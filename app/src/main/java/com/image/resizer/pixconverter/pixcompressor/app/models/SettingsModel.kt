@@ -9,5 +9,7 @@ data class SettingsModel(
     val saveLocationUri: String = "",
     val compressionQuality: Int = AppConstants.QUALITY_DEFAULT,
     val keepExifMetadata: Boolean = true,
-    val notificationsEnabled: Boolean = true
+    val notificationsEnabled: Boolean = true,
+    val defaultFormat: String = AppConstants.DEFAULT_OUTPUT_FORMAT,
+    val filenamePrefix: String = AppConstants.DEFAULT_FILENAME_PREFIX
 )

@@ -10,8 +10,8 @@
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
     app:cardBackgroundColor="?attr/colorCardBackground"
-    app:cardCornerRadius="@dimen/_16sdp"
-    app:cardElevation="0dp"
+    app:cardCornerRadius="@dimen/_18sdp"
+    app:cardElevation="@dimen/_1sdp"
     app:strokeColor="?attr/colorStroke"
     app:strokeWidth="@dimen/_1sdp">
 
@@ -19,50 +19,73 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingStart="@dimen/_14sdp"
-        android:paddingTop="@dimen/_14sdp"
-        android:paddingEnd="@dimen/_14sdp"
-        android:paddingBottom="@dimen/_14sdp">
+        android:padding="@dimen/_14sdp">
 
-        <!-- Icon circle — light_icon_bg in day, dark_icon_bg at night via ?attr/colorIconBg -->
-        <FrameLayout
-            android:id="@+id/iconBg"
-            android:layout_width="@dimen/_46sdp"
-            android:layout_height="@dimen/_46sdp"
-            android:background="@drawable/bg_tool_icon_circle">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="top"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/iconBg"
+                android:layout_width="@dimen/_44sdp"
+                android:layout_height="@dimen/_44sdp"
+                android:background="@drawable/bg_tool_icon_squircle">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/ivToolIcon"
+                    android:layout_width="@dimen/_22sdp"
+                    android:layout_height="@dimen/_22sdp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_compress"
+                    app:tint="@color/tool_compress_accent" />
+
+            </FrameLayout>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
 
             <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/ivToolIcon"
-                android:layout_width="@dimen/_22sdp"
-                android:layout_height="@dimen/_22sdp"
-                android:layout_gravity="center"
+                android:id="@+id/ivArrow"
+                android:layout_width="@dimen/_14sdp"
+                android:layout_height="@dimen/_14sdp"
+                android:layout_marginTop="@dimen/_2sdp"
+                android:alpha="0.5"
                 android:contentDescription="@null"
-                android:src="@drawable/ic_compress"
-                app:tint="@color/brand_primary_500" />
+                android:src="@drawable/ic_arrow_forward"
+                app:tint="?attr/colorTextHint" />
 
-        </FrameLayout>
+        </LinearLayout>
 
-        <!-- Title — light_text_primary / dark_text_primary -->
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tvToolTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:ellipsize="end"
+            android:letterSpacing="-0.01"
+            android:maxLines="1"
             android:textColor="?attr/colorTextPrimary"
             android:textSize="@dimen/_13ssp"
             android:textStyle="bold"
-            tools:text="Compressor" />
+            tools:text="Image Compressor" />
 
-        <!-- Subtitle — light_text_secondary / dark_text_secondary -->
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tvToolSubtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_3sdp"
+            android:ellipsize="end"
+            android:lineSpacingExtra="1.5dp"
             android:maxLines="2"
+            android:minLines="2"
             android:textColor="?attr/colorTextSecondary"
             android:textSize="@dimen/_10ssp"
-            tools:text="Reduce image file size" />
+            tools:text="Reduce file size without losing quality" />
 
     </LinearLayout>
 

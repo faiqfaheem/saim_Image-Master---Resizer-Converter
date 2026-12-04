@@ -174,9 +174,17 @@ object FileUtils {
         extension: String
     ): String {
         val base = originalName.substringBeforeLast(".")
-        val ts   = System.currentTimeMillis()
-        return if (suffix.isBlank()) "${base}_$ts.$extension"
-        else "${base}_${suffix}_$ts.$extension"
+        val prefix = runCatching { PaperUtils.getFilenamePrefix() }
+            .getOrDefault(AppConstants.DEFAULT_FILENAME_PREFIX)
+            .trim()
+        val prefixedBase = if (prefix.isNotBlank() && !base.startsWith(prefix, ignoreCase = true)) {
+            "${prefix}_$base"
+        } else {
+            base
+        }
+        val ts = System.currentTimeMillis()
+        return if (suffix.isBlank()) "${prefixedBase}_$ts.$extension"
+        else "${prefixedBase}_${suffix}_$ts.$extension"
     }
 
     fun getExtension(fileName: String): String =

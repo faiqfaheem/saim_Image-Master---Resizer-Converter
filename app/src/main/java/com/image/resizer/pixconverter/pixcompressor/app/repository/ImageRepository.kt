@@ -14,7 +14,8 @@ class ImageRepository(private val context: Context) {
         val name = FileUtils.getFileName(context, uri)
         val size = FileUtils.getFileSize(context, uri)
         val mimeType = FileUtils.getMimeType(context, uri)
-        val (width, height) = BitmapUtils.getImageDimensions(context, uri)
+        val (width, height) = com.image.resizer.pixconverter.pixcompressor.app.utils.UniversalImageDecoder
+            .getDimensions(context, uri)
         val format = FileUtils.getExtension(name).uppercase()
         ImageInfo(
             uri = uri,

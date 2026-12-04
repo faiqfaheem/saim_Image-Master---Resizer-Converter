@@ -21,8 +21,10 @@ class AspectRatioAdapter(
             binding.tvRatioDescription.text = ratio.description
             binding.root.isSelected = isSelected
             binding.root.setOnClickListener {
+                val pos = bindingAdapterPosition
+                if (pos == RecyclerView.NO_POSITION) return@setOnClickListener
                 val prev = selectedPosition
-                selectedPosition = adapterPosition
+                selectedPosition = pos
                 notifyItemChanged(prev)
                 notifyItemChanged(selectedPosition)
                 onRatioClick(ratio)

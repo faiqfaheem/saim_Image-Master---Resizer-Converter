@@ -1,28 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="@dimen/_72sdp"
-    android:layout_height="@dimen/_72sdp"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="@dimen/_74sdp"
+    android:layout_height="@dimen/_78sdp"
     android:layout_marginEnd="@dimen/_8sdp">
 
-    <!-- Thumbnail -->
-    <androidx.appcompat.widget.AppCompatImageView
-        android:id="@+id/ivBatchThumb"
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardBatchThumb"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:contentDescription="@null"
-        android:scaleType="centerCrop"
-        android:background="@drawable/bg_tool_icon_circle" />
+        android:clickable="true"
+        android:focusable="true"
+        app:cardBackgroundColor="#0A0F1F"
+        app:cardCornerRadius="@dimen/_12sdp"
+        app:cardElevation="0dp"
+        app:strokeColor="?attr/colorStroke"
+        app:strokeWidth="1dp">
 
-    <!-- Status dot — bottom left -->
-    <View
-        android:id="@+id/viewStatusDot"
-        android:layout_width="@dimen/_10sdp"
-        android:layout_height="@dimen/_10sdp"
-        android:layout_gravity="bottom|start"
-        android:layout_margin="@dimen/_4sdp"
-        android:background="@drawable/bg_dot" />
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/ivBatchThumb"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@null"
+                android:scaleType="centerCrop"
+                tools:src="@drawable/ic_image_placeholder" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/_26sdp"
+                android:layout_gravity="bottom"
+                android:background="@drawable/bg_gradient_scrim" />
+
+            <!-- Size label + status dot -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="@dimen/_5sdp"
+                android:paddingBottom="@dimen/_4sdp">
+
+                <View
+                    android:id="@+id/viewStatusDot"
+                    android:layout_width="@dimen/_7sdp"
+                    android:layout_height="@dimen/_7sdp"
+                    android:background="@drawable/bg_dot"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/tvBatchSize"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/_3sdp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/_7ssp"
+                    android:textStyle="bold"
+                    tools:text="2.4 MB" />
+            </LinearLayout>
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
 
     <!-- Remove button — top right -->
     <FrameLayout
@@ -30,19 +76,18 @@
         android:layout_width="@dimen/_20sdp"
         android:layout_height="@dimen/_20sdp"
         android:layout_gravity="top|end"
-        android:layout_margin="@dimen/_2sdp"
-        android:background="@drawable/bg_drag_handle"
+        android:layout_margin="@dimen/_4sdp"
+        android:background="@drawable/bg_glass_pill_dark"
         android:clickable="true"
+        android:elevation="@dimen/_2sdp"
         android:focusable="true">
 
         <androidx.appcompat.widget.AppCompatImageView
-            android:layout_width="@dimen/_12sdp"
-            android:layout_height="@dimen/_12sdp"
+            android:layout_width="@dimen/_11sdp"
+            android:layout_height="@dimen/_11sdp"
             android:layout_gravity="center"
             android:contentDescription="@null"
             android:src="@drawable/ic_close"
-            app:tint="@color/primary_blue" />
-
+            app:tint="#FFFFFF" />
     </FrameLayout>
-
 </FrameLayout>

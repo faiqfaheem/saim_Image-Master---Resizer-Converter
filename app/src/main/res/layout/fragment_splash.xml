@@ -5,23 +5,24 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/primary_blue">
+    android:background="@drawable/bg_hero_gradient">
 
+    <!-- Subtle Ambient Orbs -->
     <View
-        android:layout_width="@dimen/_280sdp"
-        android:layout_height="@dimen/_280sdp"
-        android:alpha="0.06"
+        android:layout_width="@dimen/_260sdp"
+        android:layout_height="@dimen/_260sdp"
+        android:alpha="0.08"
         android:background="@drawable/bg_circle_decoration"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.15" />
+        app:layout_constraintVertical_bias="0.16" />
 
     <View
         android:layout_width="@dimen/_180sdp"
         android:layout_height="@dimen/_180sdp"
-        android:alpha="0.05"
+        android:alpha="0.06"
         android:background="@drawable/bg_circle_decoration"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -33,30 +34,40 @@
         android:id="@+id/layoutCenter"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:alpha="0"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:alpha="0"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.42">
+        app:layout_constraintVertical_bias="0.43">
 
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="@dimen/_180sdp"
-            android:layout_height="@dimen/_180sdp"
-            android:layout_gravity="center_horizontal"
-            app:cardCornerRadius="@dimen/_120sdp"
-            app:cardElevation="@dimen/_12sdp">
+        <!-- Layered Squircle Halo + Brand Icon -->
+        <FrameLayout
+            android:layout_width="@dimen/_116sdp"
+            android:layout_height="@dimen/_116sdp"
+            android:background="@drawable/bg_pill_glass">
 
-            <androidx.appcompat.widget.AppCompatImageView
-                android:id="@+id/ivAppLogo"
-                android:layout_width="@dimen/_146sdp"
-                android:layout_height="@dimen/_146sdp"
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="@dimen/_92sdp"
+                android:layout_height="@dimen/_92sdp"
                 android:layout_gravity="center"
-                android:src="@drawable/ic_splash" />
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="@dimen/_26sdp"
+                app:cardElevation="@dimen/_10sdp"
+                app:strokeWidth="0dp">
 
-        </com.google.android.material.card.MaterialCardView>
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:id="@+id/ivAppLogo"
+                    android:layout_width="@dimen/_74sdp"
+                    android:layout_height="@dimen/_74sdp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_splash" />
+
+            </com.google.android.material.card.MaterialCardView>
+        </FrameLayout>
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tvAppName"
@@ -64,22 +75,34 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/_20sdp"
             android:letterSpacing="-0.02"
-            android:text="@string/app_name"
+            android:text="@string/home_brand_title"
             android:textAlignment="center"
             android:textColor="#FFFFFF"
-            android:textSize="@dimen/_17ssp"
+            android:textSize="@dimen/_22ssp"
             android:textStyle="bold" />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tvTagline"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_6sdp"
-            android:alpha="0.75"
+            android:layout_marginTop="@dimen/_4sdp"
+            android:alpha="0.82"
             android:text="@string/splash_tagline"
             android:textAlignment="center"
             android:textColor="#FFFFFF"
-            android:textSize="@dimen/_13ssp" />
+            android:textSize="@dimen/_12ssp" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_12sdp"
+            android:background="@drawable/bg_pill_glass"
+            android:paddingHorizontal="@dimen/_12sdp"
+            android:paddingVertical="@dimen/_4sdp"
+            android:text="@string/settings_offline_pill"
+            android:textColor="#FFFFFF"
+            android:textSize="@dimen/_9ssp"
+            android:textStyle="bold" />
 
     </LinearLayout>
 
@@ -87,7 +110,7 @@
         android:id="@+id/layoutBottom"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/_32sdp"
+        android:layout_marginBottom="@dimen/_34sdp"
         android:alpha="0"
         android:gravity="center_horizontal"
         android:orientation="vertical"
@@ -97,7 +120,7 @@
 
         <com.google.android.material.progressindicator.LinearProgressIndicator
             android:id="@+id/loadingBar"
-            android:layout_width="@dimen/_120sdp"
+            android:layout_width="@dimen/_110sdp"
             android:layout_height="wrap_content"
             android:indeterminate="true"
             app:indicatorColor="#FFFFFF"
@@ -109,10 +132,10 @@
             android:id="@+id/tvVersion"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_12sdp"
-            android:alpha="0.55"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:alpha="0.65"
             android:textColor="#FFFFFF"
-            android:textSize="@dimen/_11ssp"
+            android:textSize="@dimen/_10ssp"
             tools:text="Version 1.0.0" />
 
     </LinearLayout>

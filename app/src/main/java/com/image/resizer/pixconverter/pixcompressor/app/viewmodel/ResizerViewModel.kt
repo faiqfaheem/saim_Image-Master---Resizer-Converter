@@ -6,7 +6,9 @@ import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import com.image.resizer.pixconverter.pixcompressor.app.constants.AppConstants
 import com.image.resizer.pixconverter.pixcompressor.app.models.ImageInfo
+import com.image.resizer.pixconverter.pixcompressor.app.models.RecentFile
 import com.image.resizer.pixconverter.pixcompressor.app.models.ResizeResult
 import com.image.resizer.pixconverter.pixcompressor.app.repository.ImageRepository
 import com.image.resizer.pixconverter.pixcompressor.app.utils.ImageResizer
@@ -30,6 +32,7 @@ class ResizerViewModel(
         private const val KEY_HEIGHT = "target_height"
         private const val KEY_ASPECT = "maintain_aspect"
         private const val KEY_QUALITY = "quality"
+        private const val KEY_FORMAT = "output_format"
     }
 
     private val imageRepo = ImageRepository(application)
@@ -63,6 +66,20 @@ class ResizerViewModel(
     private val _quality = MutableStateFlow(savedStateHandle[KEY_QUALITY] ?: 90)
     val quality: StateFlow<Int> = _quality.asStateFlow()
 
+    private val _outputFormat = MutableStateFlow(
+        savedStateHandle[KEY_FORMAT] ?: PaperUtils.getDefaultFormat().ifBlank { AppConstants.FORMAT_JPG }
+    )
+    val outputFormat: StateFlow<String> = _outputFormat.asStateFlow()
+
+    private val _fitMode = MutableStateFlow(ImageResizer.FitMode.CROP_FILL)
+    val fitMode: StateFlow<ImageResizer.FitMode> = _fitMode.asStateFlow()
+
+    private val _maxFileSizeKb = MutableStateFlow<Int?>(null)
+    val maxFileSizeKb: StateFlow<Int?> = _maxFileSizeKb.asStateFlow()
+
+    private var cropBiasX = 0.5f
+    private var cropBiasY = 0.5f
+
     private var resizeJob: Job? = null
 
     fun setTargetDimensions(width: Int, height: Int) {
@@ -80,6 +97,25 @@ class ResizerViewModel(
     fun setQuality(q: Int) {
         _quality.value = q.coerceIn(1, 100)
         savedStateHandle[KEY_QUALITY] = _quality.value
+    }
+
+    fun setOutputFormat(format: String) {
+        val clean = format.trim().uppercase()
+        _outputFormat.value = clean
+        savedStateHandle[KEY_FORMAT] = clean
+    }
+
+    fun setFitMode(mode: ImageResizer.FitMode) {
+        _fitMode.value = mode
+    }
+
+    fun setMaxFileSizeKb(kb: Int?) {
+        _maxFileSizeKb.value = kb?.takeIf { it >= 10 }
+    }
+
+    fun setCropBias(biasX: Float, biasY: Float) {
+        cropBiasX = biasX.coerceIn(0f, 1f)
+        cropBiasY = biasY.coerceIn(0f, 1f)
     }
 
     fun loadImage(uri: Uri) {
@@ -103,7 +139,7 @@ class ResizerViewModel(
         val w = _targetWidth.value
         val h = _targetHeight.value
         if (w <= 0 || h <= 0) {
-            _uiState.value = UiState.Error("Invalid dimensions — please select a preset")
+            _uiState.value = UiState.Error("Invalid dimensions — please enter width & height")
             return
         }
         startResize {
@@ -114,6 +150,11 @@ class ResizerViewModel(
                 targetHeight = h,
                 maintainAspect = _maintainAspect.value,
                 quality = _quality.value,
+                outputFormat = _outputFormat.value,
+                fitMode = _fitMode.value,
+                maxFileSizeKb = _maxFileSizeKb.value,
+                cropBiasX = cropBiasX,
+                cropBiasY = cropBiasY,
                 onProgress = { _uiState.value = UiState.Progress(it) }
             )
         }
@@ -126,6 +167,8 @@ class ResizerViewModel(
                 sourceUri = sourceUri,
                 percent = percent,
                 quality = _quality.value,
+                outputFormat = _outputFormat.value,
+                maxFileSizeKb = _maxFileSizeKb.value,
                 onProgress = { _uiState.value = UiState.Progress(it) }
             )
         }
@@ -140,13 +183,13 @@ class ResizerViewModel(
                     withContext(Dispatchers.Main) {
                         runCatching {
                             PaperUtils.addRecentFile(
-                                com.image.resizer.pixconverter.pixcompressor.app.models.RecentFile(
-                                    id            = System.currentTimeMillis(),
-                                    name          = result.fileName,
-                                    uri           = result.resizedUri.toString(),
-                                    originalSize  = result.originalSize,
+                                RecentFile(
+                                    id = System.currentTimeMillis(),
+                                    name = result.fileName,
+                                    uri = result.resizedUri.toString(),
+                                    originalSize = result.originalSize,
                                     processedSize = result.resizedSize,
-                                    operationType = com.image.resizer.pixconverter.pixcompressor.app.models.RecentFile.OperationType.RESIZE,
+                                    operationType = RecentFile.OperationType.RESIZE,
                                     dateProcessed = System.currentTimeMillis()
                                 )
                             )

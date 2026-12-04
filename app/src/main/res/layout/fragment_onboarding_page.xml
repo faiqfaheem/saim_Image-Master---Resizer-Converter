@@ -6,22 +6,35 @@
     android:id="@+id/pageBackground"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/light_background">
+    android:background="?attr/colorBackground">
 
-    <androidx.appcompat.widget.AppCompatImageView
-        android:id="@+id/ivOnboardingImage"
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardIllustration"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginStart="28dp"
-        android:layout_marginTop="96dp"
-        android:layout_marginEnd="28dp"
-        android:adjustViewBounds="true"
-        android:scaleType="fitCenter"
+        android:layout_marginStart="@dimen/_24sdp"
+        android:layout_marginTop="@dimen/_64sdp"
+        android:layout_marginEnd="@dimen/_24sdp"
+        app:cardBackgroundColor="?attr/colorCardBackground"
+        app:cardCornerRadius="@dimen/_24sdp"
+        app:cardElevation="0dp"
         app:layout_constraintDimensionRatio="1:1"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        tools:src="@drawable/ic_onboard1" />
+        app:strokeColor="?attr/colorStroke"
+        app:strokeWidth="@dimen/_1sdp">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/ivOnboardingImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:adjustViewBounds="true"
+            android:contentDescription="@null"
+            android:padding="@dimen/_16sdp"
+            android:scaleType="fitCenter"
+            tools:src="@drawable/ic_onboard1" />
+    </com.google.android.material.card.MaterialCardView>
 
     <androidx.constraintlayout.widget.Guideline
         android:id="@+id/guidelineBottom"
@@ -34,38 +47,37 @@
         android:id="@+id/layoutTextContent"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="32dp"
-        android:layout_marginTop="32dp"
-        android:layout_marginEnd="32dp"
+        android:layout_marginStart="@dimen/_26sdp"
+        android:layout_marginTop="@dimen/_22sdp"
+        android:layout_marginEnd="@dimen/_26sdp"
         android:gravity="center"
         android:orientation="vertical"
+        app:layout_constraintBottom_toTopOf="@id/guidelineBottom"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/ivOnboardingImage"
-        app:layout_constraintBottom_toTopOf="@id/guidelineBottom"
+        app:layout_constraintTop_toBottomOf="@id/cardIllustration"
         app:layout_constraintVertical_bias="0.0">
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tvTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="sans-serif-condensed-medium"
             android:gravity="center"
+            android:letterSpacing="-0.02"
             android:textColor="@color/brand_primary_500"
-            android:textSize="32sp"
+            android:textSize="@dimen/_20ssp"
             android:textStyle="bold"
-            android:letterSpacing="0.04"
-            tools:text="COMPRESS" />
+            tools:text="Compress Images" />
 
         <androidx.appcompat.widget.AppCompatTextView
             android:id="@+id/tvDescription"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="@dimen/_8sdp"
             android:gravity="center"
-            android:lineSpacingMultiplier="1.4"
-            android:textColor="@color/light_text_secondary"
-            android:textSize="15sp"
+            android:lineSpacingMultiplier="1.35"
+            android:textColor="?attr/colorTextSecondary"
+            android:textSize="@dimen/_12ssp"
             tools:text="Reduce image size without losing quality. Save storage and share faster." />
 
     </LinearLayout>
